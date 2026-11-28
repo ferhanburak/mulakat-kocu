@@ -10,7 +10,7 @@ import { hasPendingPush, markPending, pullProgress, pushProgress } from './cloud
 import { cancelReminders, scheduleReminders } from './reminders';
 import { loadThemePref, useTheme, type Scheme } from './theme';
 
-type Progress = {
+export type Progress = {
   xp: number;
   streak: number;
   lastDay: string | null;
@@ -127,6 +127,30 @@ function cloudPart(s: Progress) {
 const applyCloud = (s: Progress, cloud: Record<string, unknown>): Progress =>
   hydrate({ ...(cloud as Partial<Progress>), session: s.session, reminder: s.reminder, voice: s.voice });
 
+/**
+ * What signing in does with this device's progress, given the cloud copy:
+ * - cloud progress: it replaces the device's (an existing account wins);
+ * - null (nothing saved yet): the device's progress, e.g. from guest mode, is uploaded;
+ * - undefined (server unreachable): the device's progress stays on screen but is not
+ *   uploaded, so it can't overwrite an account it hasn't seen yet.
+ * `synced` is the cloud JSON already in the cloud (null = upload); `canPush` gates uploads.
+ */
+export function signInState(
+  local: Progress,
+  account: Account,
+  cloud: Record<string, unknown> | null | undefined,
+): { next: Progress; synced: string | null; canPush: boolean } {
+  const base: Progress = { ...local, session: { mode: 'user', account } };
+  if (cloud) {
+    const next = applyCloud(base, cloud);
+    return { next, synced: JSON.stringify(cloudPart(next)), canPush: true };
+  }
+  return { next: base, synced: null, canPush: cloud === null };
+}
+
+/** Wait before asking the cloud again after an unreachable sign-in: 2 s, 4 s, … up to a minute. */
+const retryDelay = (attempt: number) => Math.min(60_000, 2_000 * 2 ** attempt);
+
 export const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 export const levelOf = (xp: number) => Math.floor(xp / 100) + 1;
 /** Seconds per answer in timed mode. */
@@ -222,6 +246,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const started = useRef(false);
   /** Pushes wait until the start-up check is done, so a stale local copy can't overwrite the cloud. */
   const canPush = useRef(false);
+  /** Bumped when uploads are allowed again, so the push effect re-checks. */
+  const [pushGate, setPushGate] = useState(0);
   useEffect(() => {
     if (!ready || started.current) return;
     started.current = true;
@@ -267,7 +293,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       });
     }, 1500);
     return () => clearTimeout(t);
-  }, [ready, user, cloudJson]);
+  }, [ready, user, cloudJson, pushGate]);
 
   // Unlock achievements and announce level-ups whenever progress changes.
   useEffect(() => {
@@ -371,25 +397,50 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   // Session and profile. Guest progress is kept when the guest signs up, so nothing is lost.
   const startGuest = useCallback(() => setState((s) => ({ ...s, session: { mode: 'guest', since: new Date().toISOString() } })), []);
-  const signedIn = useCallback(async (account: Account) => {
-    const cloud = await pullProgress(account.id).catch(() => undefined);
-    const local = stateRef.current;
-    let next: Progress = { ...local, session: { mode: 'user', account } };
-    if (cloud) {
-      // Existing account: its cloud progress replaces whatever was on this device.
-      next = applyCloud(next, cloud);
-      synced.current = JSON.stringify(cloudPart(next));
-    } else {
-      // New account (or nothing saved yet): this device's progress, e.g. from guest mode, is uploaded.
-      synced.current = null;
-    }
-    stateRef.current = next;
-    setState(next);
-    return !!next.profile;
+  const applySignIn = useCallback((account: Account, cloud: Record<string, unknown> | null | undefined) => {
+    const r = signInState(stateRef.current, account, cloud);
+    synced.current = r.synced;
+    canPush.current = r.canPush;
+    stateRef.current = r.next;
+    setState(r.next);
+    if (r.canPush) setPushGate((g) => g + 1);
+    return r;
   }, []);
+  // After an unreachable sign-in, keep asking the cloud until it answers (or the user signs out).
+  const cloudRetry = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const waitForCloud = useCallback(
+    (account: Account) => {
+      const attemptAt = (attempt: number) => {
+        clearTimeout(cloudRetry.current);
+        cloudRetry.current = setTimeout(async () => {
+          const s = stateRef.current.session;
+          if (s?.mode !== 'user' || s.account.id !== account.id) return;
+          const cloud = await pullProgress(account.id).catch(() => undefined);
+          if (cloud === undefined) attemptAt(attempt + 1);
+          else applySignIn(account, cloud);
+        }, retryDelay(attempt));
+      };
+      attemptAt(0);
+    },
+    [applySignIn],
+  );
+  useEffect(() => () => clearTimeout(cloudRetry.current), []);
+
+  const signedIn = useCallback(
+    async (account: Account) => {
+      clearTimeout(cloudRetry.current);
+      const cloud = await pullProgress(account.id).catch(() => undefined);
+      const r = applySignIn(account, cloud);
+      if (!r.canPush) waitForCloud(account);
+      return !!r.next.profile;
+    },
+    [applySignIn, waitForCloud],
+  );
   const signOut = useCallback(async (opts?: { forget?: boolean }) => {
+    clearTimeout(cloudRetry.current);
     const s = stateRef.current;
-    if (s.session?.mode === 'user' && !opts?.forget) {
+    // Skip the final upload while the cloud copy is still unknown: it could overwrite the account.
+    if (s.session?.mode === 'user' && !opts?.forget && canPush.current) {
       // Make sure the latest progress is in the cloud before it is cleared from this device.
       const json = JSON.stringify(cloudPart(s));
       if (json !== synced.current) await pushProgress(s.session.account.id, s.session.account.name, cloudPart(s)).catch(() => false);
