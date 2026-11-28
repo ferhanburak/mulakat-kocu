@@ -22,6 +22,9 @@ Yanlış senkron kullanıcının ilerlemesini silebilir veya eski veriyle ezebil
 - pushProgress id, ad, progress ve updated_at ile upsert eder; başarıda bekleyen bayrağı temizler
 - pushProgress hatada false döner ve bekleyen bayrağı korur
 - Bayrak başlangıçta kapalıdır
+- Girişte bulutta ilerleme varsa cihazdakinin yerine geçer, yükleme yapılmaz
+- Girişte bulut boşsa (yeni hesap) cihazdaki ilerleme yüklenir
+- Girişte buluta ulaşılamazsa cihazdaki ilerleme ekranda kalır ama buluta yazılmaz; bulut yanıt verene kadar yeniden denenir
 
 ## Adımlar
 
