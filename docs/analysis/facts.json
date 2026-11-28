@@ -1,0 +1,241 @@
+{
+  "project": "mulakat-kocu",
+  "files": 1875,
+  "packages": [
+    {
+      "file": "package.json",
+      "name": "mulakat-kocu",
+      "scripts": {
+        "start": "expo start",
+        "android": "expo start --android",
+        "ios": "expo start --ios",
+        "web": "expo start --web",
+        "lint": "expo lint",
+        "test": "jest",
+        "test:hub": "node -e \"require('fs').mkdirSync('test-results',{recursive:true})\" && jest --ci --json --outputFile=test-results/test-hub-unit.json"
+      },
+      "frameworks": [
+        "Expo ~58.0.25",
+        "Expo Router ~58.0.31",
+        "React Native 0.88.1",
+        "React 19.3.0",
+        "Supabase JS ^2.119.0",
+        "Jest ~30.5.2"
+      ],
+      "dependencies": 27,
+      "devDependencies": 9
+    }
+  ],
+  "configs": [
+    "app.json",
+    "supabase/config.toml",
+    "tsconfig.json",
+    ".env.example"
+  ],
+  "workflows": [
+    ".github/workflows/test-hub-analyze.yml",
+    ".github/workflows/test-hub.yml"
+  ],
+  "firestore": [],
+  "supabase": {
+    "migrations": 2,
+    "tables": [
+      {
+        "table": "profiles",
+        "rls": true,
+        "policies": 3
+      }
+    ]
+  },
+  "routes": [
+    {
+      "route": "/",
+      "kind": "screen",
+      "file": "src/app/index.tsx"
+    },
+    {
+      "route": "/giris",
+      "kind": "screen",
+      "file": "src/app/giris.tsx"
+    },
+    {
+      "route": "/giris-tamam",
+      "kind": "screen",
+      "file": "src/app/giris-tamam.tsx"
+    },
+    {
+      "route": "/gunluk",
+      "kind": "screen",
+      "file": "src/app/gunluk.tsx"
+    },
+    {
+      "route": "/hatalar",
+      "kind": "screen",
+      "file": "src/app/hatalar.tsx"
+    },
+    {
+      "route": "/hosgeldin",
+      "kind": "screen",
+      "file": "src/app/hosgeldin.tsx"
+    },
+    {
+      "route": "/ilerleme",
+      "kind": "screen",
+      "file": "src/app/ilerleme.tsx"
+    },
+    {
+      "route": "/kayit",
+      "kind": "screen",
+      "file": "src/app/kayit.tsx"
+    },
+    {
+      "route": "/meslekler",
+      "kind": "screen",
+      "file": "src/app/meslekler.tsx"
+    },
+    {
+      "route": "/profession/[id]",
+      "kind": "screen",
+      "file": "src/app/profession/[id].tsx"
+    },
+    {
+      "route": "/profil",
+      "kind": "screen",
+      "file": "src/app/profil.tsx"
+    },
+    {
+      "route": "/profil-kurulum",
+      "kind": "screen",
+      "file": "src/app/profil-kurulum.tsx"
+    },
+    {
+      "route": "/quiz/[unitId]",
+      "kind": "screen",
+      "file": "src/app/quiz/[unitId].tsx"
+    },
+    {
+      "route": "/report/[id]",
+      "kind": "screen",
+      "file": "src/app/report/[id].tsx"
+    },
+    {
+      "route": "/session/[unitId]",
+      "kind": "screen",
+      "file": "src/app/session/[unitId].tsx"
+    },
+    {
+      "route": "/sifre-sifirla",
+      "kind": "screen",
+      "file": "src/app/sifre-sifirla.tsx"
+    },
+    {
+      "route": "/sifre-yenile",
+      "kind": "screen",
+      "file": "src/app/sifre-yenile.tsx"
+    },
+    {
+      "route": "/track/[id]",
+      "kind": "screen",
+      "file": "src/app/track/[id].tsx"
+    }
+  ],
+  "env": [
+    "CATALOG_GAPS",
+    "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+    "EXPO_PUBLIC_SUPABASE_URL",
+    "QUIZ_STATS",
+    "SUPABASE_DB_URL"
+  ],
+  "tests": {
+    "files": 7,
+    "maestroFlows": 0,
+    "catalogCards": 7,
+    "idsInTests": [
+      "MLK-MOB-001",
+      "MLK-MOB-002",
+      "MLK-MOB-003",
+      "MLK-MOB-004",
+      "MLK-MOB-005",
+      "MLK-MOB-006",
+      "MLK-MOB-007"
+    ]
+  },
+  "tree": [
+    {
+      "dir": ".github",
+      "files": 2
+    },
+    {
+      "dir": ".github/workflows",
+      "files": 2
+    },
+    {
+      "dir": "assets",
+      "files": 1758
+    },
+    {
+      "dir": "assets/voice",
+      "files": 1752
+    },
+    {
+      "dir": "docs",
+      "files": 7
+    },
+    {
+      "dir": "docs/legal",
+      "files": 4
+    },
+    {
+      "dir": "scripts",
+      "files": 2
+    },
+    {
+      "dir": "src",
+      "files": 80
+    },
+    {
+      "dir": "src/app",
+      "files": 19
+    },
+    {
+      "dir": "src/components",
+      "files": 5
+    },
+    {
+      "dir": "src/data",
+      "files": 25
+    },
+    {
+      "dir": "src/lib",
+      "files": 31
+    },
+    {
+      "dir": "supabase",
+      "files": 6
+    },
+    {
+      "dir": "supabase/migrations",
+      "files": 2
+    },
+    {
+      "dir": "supabase/templates",
+      "files": 2
+    },
+    {
+      "dir": "tests",
+      "files": 10
+    },
+    {
+      "dir": "tests/catalog",
+      "files": 7
+    },
+    {
+      "dir": "tests/rls",
+      "files": 2
+    },
+    {
+      "dir": "tests/security",
+      "files": 1
+    }
+  ]
+}
