@@ -91,39 +91,85 @@ const RULES: Record<
 };
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const LETTER = 'a-z0-9çğıöşüâîû';
 /** True when `stem` starts a word in `text` (so "get" doesn't match "target"). */
-const startsWord = (text: string, stem: string) =>
-  new RegExp(`(^|[^a-z0-9çğıöşüâîû])${escapeRe(stem)}`).test(text);
+const startsWord = (text: string, stem: string) => new RegExp(`(^|[^${LETTER}])${escapeRe(stem)}`).test(text);
+
 /**
- * Turkish softens a final p/ç/t/k before a vowel suffix (önbellek → önbelleğe, kitap → kitabı),
- * so for longer Turkish stems the last letter is allowed to change. English drops a final e
- * before -ing/-ed (cache → caching, measure → measuring), so it may be left out there.
+ * Evens out spellings before matching. Turkish lower-cases a capital I to dotless ı, so
+ * acronyms written in capitals (KPI, API, CI) would never match their stems; and people
+ * write kâr/kar and şikâyet/şikayet alike. Phone keyboards type ’ for '. Keeps the length (see blankOut).
  */
-const variants = (stem: string, locale: string) =>
-  stem.length >= 5 && !stem.includes(' ') && (locale === 'tr-TR' ? /[pçtk]$/ : /e$/).test(stem) ? [stem, stem.slice(0, -1)] : [stem];
+const fold = (s: string, locale: string) => {
+  const t = s.replace(/’/g, "'");
+  return locale === 'tr-TR' ? t.replace(/ı/g, 'i').replace(/â/g, 'a').replace(/î/g, 'i').replace(/û/g, 'u') : t;
+};
+
+const SOFT: Record<string, string> = { p: 'b', ç: 'c', t: 'd', k: 'ğ' };
+/** Common nouns that drop their last vowel before a vowel suffix (izin → izni), folded. */
+const DROPS_VOWEL = new Set([
+  'izin', 'fikir', 'şehir', 'isim', 'resim', 'kisim', 'metin', 'zihin', 'beyin', 'akil', 'nakit', 'vakit', 'hüküm',
+  'şekil', 'devir', 'nesil', 'emir', 'sabir', 'asil', 'keşif', 'kesim', 'ömür', 'omuz', 'ağiz', 'burun',
+]);
+/** Turkish noun endings (plural, possessive, case) that may follow a very short stem, folded. */
+const NOUN_ENDING =
+  '(?:l[ae]r)?(?:[iuü]m[iuü]z|[iuü]n[iuü]z|s[iuü]|[iuü][mn]?)?(?:n?[dt][ae](?:n|ki)?|n?[iuü]n|[yn]?l[ae]|[yn]?[aeiuü])?';
+
 /**
- * Turkish lower-cases a capital I to dotless ı, so acronyms written in capitals (KPI, API,
- * CI) would never match their stems. Dotted and dotless i are treated the same for matching.
+ * Regex sources for the ways a (folded, lower-case) stem may start a word.
+ * - One or two letters would match almost anything as a prefix ("ci" in "cihaz", "am" in
+ *   "ama"), so they need the whole word, or the word plus a noun ending.
+ * - Turkish softens a final p/ç/t/k before a vowel (önbellek → önbelleğe, stok → stoğu),
+ *   narrows a final a/e before -yor (izle → izliyor), and some nouns drop a vowel (izin → izni).
+ * - English drops a final e before -ing/-ed (cache → caching).
  */
-const fold = (s: string, locale: string) => (locale === 'tr-TR' ? s.replace(/ı/g, 'i') : s);
+const variants = (stem: string, locale: string): string[] => {
+  const src = escapeRe(stem);
+  const tr = locale === 'tr-TR';
+  if (/^[a-zçğöşü0-9]{1,2}$/.test(stem)) {
+    const end = `(?![${LETTER}])`;
+    if (!tr) return [`${src}s?${end}`];
+    // Without a Turkish letter it is usually an acronym, where one extra letter makes another word (am → ama).
+    const ending = /[çğöşü]/.test(stem) ? NOUN_ENDING : `(?:(?=[${LETTER}]{2})${NOUN_ENDING})?`;
+    return [`${src}${ending}${end}`];
+  }
+  if (stem.includes(' ')) return [src];
+  const out = [src];
+  const last = stem[stem.length - 1];
+  const head = escapeRe(stem.slice(0, -1));
+  if (!tr) {
+    if (stem.length >= 5 && last === 'e') out.push(head);
+    return out;
+  }
+  if (last in SOFT) {
+    if (stem.length >= 5) out.push(head);
+    else if (stem.length === 4) out.push(`${head}${SOFT[last]}[aeioöuü]`);
+  }
+  if (stem.length >= 4 && /[ae]/.test(last)) out.push(`${head}[iuü]yor`);
+  if (DROPS_VOWEL.has(stem)) out.push(`${escapeRe(stem.slice(0, -2))}${last}[aeiuü]`);
+  return out;
+};
 const hasAny = (text: string, stems: (string | RegExp)[], locale: string) => {
   const folded = fold(text, locale);
   return stems.some((s) =>
     typeof s === 'string'
-      ? variants(fold(s.toLocaleLowerCase(locale), locale), locale).some((v) => startsWord(folded, v))
+      ? new RegExp(`(^|[^${LETTER}])(?:${variants(fold(s.toLocaleLowerCase(locale), locale), locale).join('|')})`).test(folded)
       : s.test(text),
   );
 };
 /**
  * Whether a wrong-claim pattern appears: its parts in order, each starting a word, with short
- * gaps that stay inside one clause (no . ! ? ; or comma in between).
+ * gaps that stay inside one clause (no . ! ? ; or comma in between). A claim the same clause
+ * goes on to reject ("her şeyi global tutmak yanlış", "… koymaktan kaçınırım") doesn't count.
  */
+const REJECTED = /^[^.!?;,]*(?:değil|yanliş|hatali|kaçin|sanil|(?:is|are|would be) (?:wrong|a myth|a mistake))/;
 const hasTrap = (text: string, patterns: string[], locale: string) => {
   const folded = fold(text, locale);
   return patterns.some((p) => {
     const parts = fold(p.toLocaleLowerCase(locale), locale).split('...').map((s) => s.trim()).filter(Boolean);
     const body = parts.map(escapeRe).join('[^.!?;,]{0,30}?');
-    return new RegExp(`(^|[^a-z0-9çğıöşüâîû])${body}`).test(folded);
+    const claims = [...folded.matchAll(new RegExp(`(^|[^${LETTER}])${body}`, 'g'))];
+    return claims.some((m) => !REJECTED.test(folded.slice(m.index + m[0].length)));
   });
 };
 
@@ -138,7 +184,7 @@ export function blankOut(text: string, stems: string[], lang: AnswerLang): strin
   const locale = RULES[lang].locale;
   const all = stems.flatMap((st) => variants(fold(st.toLocaleLowerCase(locale), locale), locale)).sort((x, y) => y.length - x.length);
   if (all.length === 0) return text;
-  const re = new RegExp(`(^|[^a-z0-9çğıöşüâîû])(${all.map(escapeRe).join('|')})[a-z0-9çğıöşüâîû'’-]*`, 'g');
+  const re = new RegExp(`(^|[^${LETTER}])(${all.join('|')})[${LETTER}'’-]*`, 'g');
   // Lower-casing keeps the length (tr-TR maps İ to i), so indices line up with the original.
   const lower = fold(text.toLocaleLowerCase(locale), locale);
   let out = '';
@@ -151,6 +197,58 @@ export function blankOut(text: string, stems: string[], lang: AnswerLang): strin
   return out + text.slice(last);
 }
 
+/** Words that fill an answer without saying anything, as folded word starts. */
+const EMPTY_WORDS: Record<AnswerLang, RegExp> = {
+  tr: new RegExp(
+    '^(?:' +
+      'bir|ama|fakat|ancak|ile|için|gibi|kadar|göre|daha|çok|biraz|bazi|her|hep|tüm|bütün|hiç|yani|işte|şey|tabii|' +
+      'bence|bana|beni|benim|bizim|kendi|onlar|bunlar|şunlar|bunu|bunun|buna|onun|hangi|nasil|neden|nedir|nere|olarak|' +
+      'olan|oldu|olur|olmak|olma|olabil|var|yok|değil|değiş|farkl|ayri|ayni|önem|temel|genel|konu|durum|şekil|şekild|' +
+      'iyi|güzel|doğru|gerek|lazim|yapar|yapil|yapmak|yapiyor|eder|edil|etmek|bilmi|bilgi|bilin|düşün|dikkat|avantaj|' +
+      'dezavantaj|kullan|özellik|çeşit|tür|taraf|alan|açi|uygun|seç|bakar|bakmak|çünkü|zaman|sonra|önce|hem|veya|ayrica|' +
+      'kavram|terim|soru|cevap|şart|ihtiya|sektör|hepsi|birbir' +
+      ')',
+  ),
+  en: new RegExp(
+    '^(?:' +
+      'the|and|but|for|with|from|that|this|these|those|they|them|their|there|then|than|you|your|our|are|was|were|' +
+      'has|have|had|can|could|should|would|will|must|may|might|not|all|any|some|each|every|both|many|much|more|most|' +
+      'very|really|just|also|like|about|which|what|when|where|how|why|who|its|depend|differ|import|basic|general|' +
+      'thing|stuff|good|great|nice|well|need|use|using|used|make|made|think|know|believe|feel|topic|concept|term|' +
+      'question|answer|situation|case|type|kind|side|advantage|disadvantage|pros|cons|because|one|two|other|same' +
+      ')',
+  ),
+};
+/** How many new, meaningful words an answer needs for each extra point it makes only with the question's words. */
+const NEW_WORDS_PER_ECHO = 5;
+
+/** Distinct meaningful words in the answer that aren't just the question's words (any ending) again. */
+function newWords(text: string, question: string, lang: AnswerLang): number {
+  const locale = RULES[lang].locale;
+  const split = (x: string) => fold(x, locale).split(new RegExp(`[^${LETTER}]+`)).filter((w) => w.length >= 3);
+  const root = (w: string) => w.slice(0, 4);
+  const asked = new Set(split(question).map(root));
+  return new Set(split(text).filter((w) => !EMPTY_WORDS[lang].test(w) && !asked.has(root(w))).map(root)).size;
+}
+
+/**
+ * The concepts an answer covers. A point matched only by words already in the question
+ * ("UART, SPI and I2C are protocols") is free once, so short honest answers still count;
+ * each further one needs enough of the answer's own words, so repeating the question can't
+ * add up to a good score.
+ */
+function coveredConcepts(q: Question, text: string, lang: AnswerLang) {
+  const { locale } = RULES[lang];
+  const question = q.text.toLocaleLowerCase(locale);
+  let echoes = 1 + Math.floor(newWords(text, question, lang) / NEW_WORDS_PER_ECHO);
+  return q.concepts.filter((cn) => {
+    const hits = cn.stems.filter((st) => hasAny(text, [st], locale));
+    if (hits.length === 0) return false;
+    if (hits.some((st) => !hasAny(question, [st], locale))) return true;
+    return echoes-- > 0;
+  });
+}
+
 const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
 
 function scoreAnswer(q: Question, raw: string, lang: AnswerLang) {
@@ -159,8 +257,9 @@ function scoreAnswer(q: Question, raw: string, lang: AnswerLang) {
   const words = text.split(/\s+/).filter(Boolean);
   const wc = words.length;
 
-  const covered = q.concepts.filter((cn) => hasAny(text, cn.stems, R.locale)).map((cn) => cn.label);
-  const missing = q.concepts.filter((cn) => !hasAny(text, cn.stems, R.locale)).map((cn) => cn.label);
+  const hits = coveredConcepts(q, text, lang);
+  const covered = hits.map((cn) => cn.label);
+  const missing = q.concepts.filter((cn) => !hits.includes(cn)).map((cn) => cn.label);
   const mistakes = (q.traps ?? []).filter((tr) => hasTrap(text, tr.patterns, R.locale)).map((tr) => tr.label);
   // Each wrong claim costs as much as missing about half of the key points.
   const content = Math.max(0, covered.length / Math.max(1, q.concepts.length) - mistakes.length * 0.5);

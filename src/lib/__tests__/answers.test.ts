@@ -25,9 +25,11 @@ jest.mock('@react-native-async-storage/async-storage', () =>
  * scripts/train_stems.py to apply stem and trap changes to a catalogue file.
  */
 
-function questionsByText(): Map<string, Question> {
-  const map = new Map<string, Question>();
-  for (const p of professions) for (const t of p.tracks) for (const u of t.units) for (const q of u.questions) map.set(q.text, q);
+/** Every question, with the language its answers are scored in (the English track is always English). */
+function questionsByText() {
+  const map = new Map<string, { q: Question; lang: 'tr' | 'en' }>();
+  for (const p of professions)
+    for (const t of p.tracks) for (const u of t.units) for (const q of u.questions) map.set(q.text, { q, lang: t.lang ?? 'tr' });
   return map;
 }
 
@@ -40,13 +42,14 @@ describe('MLK-MOB-004 practice answers (Turkish)', () => {
     const elif = findInterviewer('ik');
     const problems: string[] = [];
     for (const [text, groups] of Object.entries(answers)) {
-      const q = byText.get(text);
-      if (!q) {
+      const found = byText.get(text);
+      if (!found) {
         problems.push(`question not found: ${text}`);
         continue;
       }
+      const { q, lang } = found;
       const check = (group: keyof Groups, answer: string, ok: (s: ReturnType<typeof answerSignals>) => boolean) => {
-        const s = answerSignals(q, answer, 'tr');
+        const s = answerSignals(q, answer, lang);
         if (ok(s)) return;
         problems.push(
           `[${group}] ${text.slice(0, 40)}… | "${answer.slice(0, 60)}…" | content ${s.content.toFixed(2)}` +
@@ -56,7 +59,7 @@ describe('MLK-MOB-004 practice answers (Turkish)', () => {
       for (const a of groups.good ?? []) check('good', a, (s) => s.content >= 0.75 && s.mistakes.length === 0);
       for (const a of groups.partial ?? []) check('partial', a, (s) => s.covered.length > 0 && s.content < 0.75 && s.mistakes.length === 0);
       for (const a of groups.wrong ?? [])
-        check('wrong', a, (s) => s.content < 0.5 && elif.ackWeak.tr.includes(reactionTo(elif, q, a, 'tr', 0)[0]));
+        check('wrong', a, (s) => s.content < 0.5 && elif.ackWeak[lang].includes(reactionTo(elif, q, a, lang, 0)[0]));
     }
     expect(problems).toEqual([]);
   });

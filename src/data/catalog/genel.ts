@@ -10,7 +10,7 @@ const EN_BEHAVIOURAL = [
     'I once shipped a release with a short test plan and a bug reached production. I took responsibility and we rolled it back within an hour. I learned that skipping checks costs more than it saves. Since then I always use a release checklist.', ['Blaming others: manager\'s fault; nothing to learn']),
   q('davranissal', 'Where do you see yourself in five years?',
     ['Growth: grow, develop, learn', 'Expertise / leadership: expert, lead, mentor', 'Link to company: company, here, role'],
-    'In five years I want to be a strong expert in my field. I would also like to mentor junior colleagues and lead small projects. I see this role as the right place to start that journey because of the scale of your products.', ['Not planning to stay: my own business; short stop']),
+    'In five years I want to have grown into a strong expert in my field. I would also like to mentor junior colleagues and lead small projects. I see this role as the right place to start that journey because of the scale of your products.', ['Not planning to stay: my own business; short stop']),
 ];
 
 export const genel: Profession = {

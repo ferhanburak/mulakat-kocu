@@ -65,7 +65,7 @@ export const BEHAVIOURAL: Question[] = [
     'davranissal',
     'Başarısız olduğun bir işi ve bundan ne öğrendiğini anlatır mısın?',
     ['Sorumluluk alma: hata, benim, sorumlu, yanlış', 'Öğrenim: öğren, ders, fark, öğret, önemini', 'Değişen davranış: artık, sonrasında, değiştir, uygul, günden beri, o zamandan beri'],
-    'Bir lansmanda test planını kısa tuttum ve canlıda hata çıktı. Sorumluluğu üstlendim, geri alıp düzelttik. O günden beri her sürüm öncesi kontrol listesi kullanıyorum; sonraki 6 sürümde benzer hata yaşanmadı.', ['Başarısızlığı inkâr: hiç başarısız olmadım; her zaman başarıyla'],
+    'Bir lansmanda test planını kısa tuttum ve canlıda hata çıktı. Sorumluluğu üstlendim, geri alıp düzelttik. Takvim sıkışınca testten kısmamayı öğrendim. O günden beri her sürüm öncesi kontrol listesi kullanıyorum; sonraki 6 sürümde benzer hata yaşanmadı.', ['Başarısızlığı inkâr: hiç başarısız olmadım; her zaman başarıyla'],
   ),
   q(
     'davranissal',

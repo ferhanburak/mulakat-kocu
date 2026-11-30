@@ -1,11 +1,11 @@
 {
   "_shared": { "q": [
     ["Can you describe a disagreement you had with a teammate and how you resolved it?",
-      ["Describing the situation: project, team, situation", "Listening / empathy: listen, understand, empath, perspective", "Concrete action: discussed, meeting, proposed, suggested, did", "Result: result, resolved, agreed, delivered"],
+      ["Describing the situation: project, team, situation", "Listening / empathy: listen, understand, empath, perspective", "Concrete action: discussed, meeting, proposed, suggested, did, i met, talked, worked out", "Result: result, resolved, agreed, delivered"],
       "Situation: at the end of a sprint we disagreed on the scope of a feature. Task: to reach a shared decision without missing the deadline. Action: I met the teammate one to one and worked out the cost of both options, so we could base the decision on data. Result: we delivered on time and added the rest in the next sprint."],
     ["Can you tell me about a piece of work that failed and what you learned from it?",
       ["Taking ownership: mistake, my fault, responsib, wrong", "Learning: learn, lesson, realiz", "Changed behaviour: now, since then, chang, appl"],
-      "During a launch I kept the test plan too short and a bug reached production. I took responsibility, and we rolled back and fixed it. Since then I use a checklist before every release, and we haven't had a similar bug in the six releases since."],
+      "During a launch I kept the test plan too short and a bug reached production. I took responsibility, and we rolled back and fixed it. I learned not to cut testing when time is short. Since then I use a checklist before every release, and we haven't had a similar bug in the six releases since."],
     ["Why did you apply for this position, and where do you see yourself in three years?",
       ["Link to company / role: company, role, position, product", "Own strengths: experience, strong, skill, competen", "Future goal: year, goal, grow, lead, expert"],
       "I know your product as a user, and this role matches my experience. Within three years I aim to become an expert in my field and to mentor a small team."]
