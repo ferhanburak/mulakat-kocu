@@ -21,12 +21,13 @@ import {
   type IconName,
   themedStyles,
 } from '@/components/ui';
+import { AnswerReview } from '@/components/AnswerReview';
 import { SignupPrompt } from '@/components/SignupPrompt';
 import { dailyQuestion } from '@/data/professions';
 import { useAccess, type Locked } from '@/lib/access';
 import { evaluateSession } from '@/lib/evaluator';
 import { locale, useLang, useT } from '@/lib/i18n';
-import { dayKey, useStore } from '@/lib/store';
+import { dayKey, useStore, type DailyResult } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
 
 const GOLD = '#F5A524';
@@ -156,7 +157,7 @@ function DailyResultView({
   result,
   trackId,
 }: {
-  result: { overall: number; xp: number; feedback: { tip: string; covered: string[]; missing: string[]; ideal: string; answer: string } };
+  result: DailyResult;
   trackId: string;
 }) {
   const fb = result.feedback;
@@ -191,32 +192,7 @@ function DailyResultView({
               {fb.tip}
             </T>
           </View>
-          {(fb.covered.length > 0 || fb.missing.length > 0) && (
-            <View style={styles.tags}>
-              {fb.covered.map((c) => (
-                <Chip key={c} icon="checkmark-circle" label={c} color={colors.success} bg={colors.tintGreen} />
-              ))}
-              {fb.missing.map((c) => (
-                <Chip key={c} icon="close-circle" label={c} color={colors.danger} bg={colors.tintRed} />
-              ))}
-            </View>
-          )}
-          <View style={styles.box}>
-            <T w="black" size={11} color={colors.muted} style={styles.boxLabel}>
-              {t('SENİN CEVABIN', 'YOUR ANSWER')}
-            </T>
-            <T w="semibold" size={13} style={{ lineHeight: 19 }}>
-              {fb.answer}
-            </T>
-          </View>
-          <View style={[styles.box, { backgroundColor: colors.tintGreen }]}>
-            <T w="black" size={11} color={colors.success} style={styles.boxLabel}>
-              {t('ÖRNEK GÜÇLÜ CEVAP', 'EXAMPLE STRONG ANSWER')}
-            </T>
-            <T w="semibold" size={13} style={{ lineHeight: 19 }}>
-              {fb.ideal}
-            </T>
-          </View>
+          <AnswerReview answer={fb} target="daily" />
         </Card>
       </FadeIn>
       <View style={{ gap: 12, marginTop: 16 }}>
@@ -251,7 +227,5 @@ const styles = themedStyles(() =>
   scoreCard: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 14 },
   score: { fontFamily: fonts.black, fontSize: 34 },
   tip: { flexDirection: 'row', gap: 8, backgroundColor: colors.tintOrange, borderRadius: 12, padding: 12 },
-  box: { backgroundColor: colors.bg, borderRadius: 14, padding: 12 },
-  boxLabel: { letterSpacing: 0.8, marginBottom: 4 },
   }),
 );

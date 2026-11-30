@@ -21,6 +21,7 @@ import {
   type IconName,
   themedStyles,
 } from '@/components/ui';
+import { AnswerReview } from '@/components/AnswerReview';
 import { findInterviewer } from '@/data/interviewers';
 import { findUnit } from '@/data/professions';
 import { PASS_SCORE, categoryLabel, type CategoryKey } from '@/lib/evaluator';
@@ -154,8 +155,11 @@ export default function ReportScreen() {
             </View>
           </FadeIn>
 
-          <T w="black" size={18} style={{ marginTop: 26, marginBottom: 12 }}>
+          <T w="black" size={18} style={{ marginTop: 26 }}>
             {t('Soru soru geri bildirim', 'Feedback by question')}
+          </T>
+          <T w="semibold" size={13} color={colors.muted} style={{ marginTop: 2, marginBottom: 12 }}>
+            {t('Bir soruya dokun, cevabını kontrol et.', 'Tap a question to check your answer.')}
           </T>
           {r.answers.map((a, i) => {
             const isOpen = open === a.questionId;
@@ -181,33 +185,8 @@ export default function ReportScreen() {
                   </View>
                 </Pressable>
                 {isOpen && (
-                  <FadeIn style={{ marginTop: 12, gap: 10 }}>
-                    {(a.covered.length > 0 || a.missing.length > 0) && (
-                      <View style={styles.tags}>
-                        {a.covered.map((c) => (
-                          <Chip key={c} icon="checkmark-circle" label={c} color={colors.success} bg={colors.tintGreen} />
-                        ))}
-                        {a.missing.map((c) => (
-                          <Chip key={c} icon="close-circle" label={c} color={colors.danger} bg={colors.tintRed} />
-                        ))}
-                      </View>
-                    )}
-                    <View style={styles.answerBox}>
-                      <T w="black" size={11} color={colors.muted} style={styles.boxLabel}>
-                        {t('SENİN CEVABIN', 'YOUR ANSWER')}
-                      </T>
-                      <T w="semibold" size={13} style={{ lineHeight: 19 }}>
-                        {a.answer}
-                      </T>
-                    </View>
-                    <View style={[styles.answerBox, { backgroundColor: colors.tintGreen }]}>
-                      <T w="black" size={11} color={colors.success} style={styles.boxLabel}>
-                        {t('ÖRNEK GÜÇLÜ CEVAP', 'EXAMPLE STRONG ANSWER')}
-                      </T>
-                      <T w="semibold" size={13} style={{ lineHeight: 19 }}>
-                        {a.ideal}
-                      </T>
-                    </View>
+                  <FadeIn style={{ marginTop: 12 }}>
+                    <AnswerReview answer={a} target={{ reportId: r.id, questionId: a.questionId }} />
                   </FadeIn>
                 )}
               </Card>
@@ -308,9 +287,6 @@ const styles = themedStyles(() =>
   qHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   qNum: { minWidth: 38, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   tip: { flexDirection: 'row', gap: 8, marginTop: 10, backgroundColor: colors.tintOrange, borderRadius: 12, padding: 10 },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  answerBox: { backgroundColor: colors.bg, borderRadius: 14, padding: 12 },
-  boxLabel: { letterSpacing: 0.8, marginBottom: 4 },
   footer: {
     position: 'absolute',
     left: 0,

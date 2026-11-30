@@ -8,6 +8,7 @@ import { currentAccount, signOutAccount, type Account } from './auth';
 import { loadLang, pick, tt, useLang } from './i18n';
 import { hasPendingPush, markPending, pullProgress, pushProgress } from './cloud';
 import { cancelReminders, scheduleReminders } from './reminders';
+import { withCheck, type CheckTarget } from './selfCheck';
 import { loadThemePref, useTheme, type Scheme } from './theme';
 
 export type Progress = {
@@ -87,6 +88,19 @@ function applyAnswers(s: Progress, answers: AnswerFeedback[]): Progress {
     }
   }
   return { ...s, mistakes, stats: { ...s.stats, resolved: s.stats.resolved + resolved } };
+}
+
+/** Saves a self-check correction with its answer. Score, XP, stats and the mistake notebook stay as they are. */
+export function applyCheck<S extends Pick<Progress, 'daily' | 'reports'>>(s: S, target: CheckTarget, label: string, said: boolean): S {
+  if (target === 'daily') return s.daily ? { ...s, daily: { ...s.daily, feedback: withCheck(s.daily.feedback, label, said) } } : s;
+  return {
+    ...s,
+    reports: s.reports.map((r) =>
+      r.id === target.reportId
+        ? { ...r, answers: r.answers.map((a) => (a.questionId === target.questionId ? withCheck(a, label, said) : a)) }
+        : r,
+    ),
+  };
 }
 
 export type Toast = { key: string; title: string; desc: string; icon: string; color: string; label: string };
@@ -195,6 +209,8 @@ type Ctx = Progress & {
   addReport: (r: Report) => void;
   addQuizResult: (unitId: string, correct: number, total: number) => void;
   addDailyResult: (d: Omit<DailyResult, 'day'>, unitId: string) => void;
+  /** Self-check: marks a key point of a saved answer as said or not (never changes the score). */
+  checkPoint: (target: CheckTarget, label: string, said: boolean) => void;
   recordQuizAnswer: (questionId: string, ok: boolean) => void;
   addReviewResult: (correct: number) => void;
   setReminder: (r: Partial<Progress['reminder']>) => void;
@@ -359,6 +375,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const checkPoint = useCallback(
+    (target: CheckTarget, label: string, said: boolean) => setState((s) => applyCheck(s, target, label, said)),
+    [],
+  );
+
   /** Per-item bookkeeping for quick practice: wrong answers go into the notebook. */
   const recordQuizAnswer = useCallback((questionId: string, ok: boolean) => {
     setState((s) => {
@@ -470,6 +491,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addReport,
       addQuizResult,
       addDailyResult,
+      checkPoint,
       recordQuizAnswer,
       addReviewResult,
       setReminder,
@@ -485,7 +507,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       isUnlocked: (unitIds, index) => index === 0 || (state.bestByUnit[unitIds[index - 1]] ?? 0) >= PASS_SCORE,
       reset: () => setState(EMPTY),
     }),
-    [state, ready, scheme, toasts, dismissToast, addReport, addQuizResult, addDailyResult, recordQuizAnswer, addReviewResult, setReminder, setVoice, setTimed, startGuest, signedIn, signOut, saveProfile, renameAccount, setInterviewer],
+    [state, ready, scheme, toasts, dismissToast, addReport, addQuizResult, addDailyResult, checkPoint, recordQuizAnswer, addReviewResult, setReminder, setVoice, setTimed, startGuest, signedIn, signOut, saveProfile, renameAccount, setInterviewer],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
