@@ -36,7 +36,9 @@ puts each answer in the right group. The answers stay as a regression set.
   suffix-free roots). Stems match the start of a word, so "ölç" matches "ölçerim"; keep stems at
   least 3 letters and specific enough not to match unrelated words.
 - A partial or wrong answer scored too high: the stem is too broad; make it more specific.
-- A wrong claim scored as correct: add a trap. Pattern parts are split by "..." and must appear in
+- A wrong claim scored as correct: add a trap. Its label is shown to users as what's right (in the tip and
+  under "Sık yapılan yanlışlar: doğrusu"), so write a correct statement or advice ("GET veri oluşturmaz"),
+  never the mistake itself ("GET'i karıştırmak", "... sanılıyor"). Pattern parts are split by "..." and must appear in
   order inside one clause (no comma or . ! ? ; between, gaps up to 30 characters). Write affirmative
   forms ("idempotenttir") so the negated correct form ("idempotent değildir") doesn't match. Prefer
   tight patterns ("get veri oluşturur") over loose ones ("get ... oluşturur"), which also hit correct

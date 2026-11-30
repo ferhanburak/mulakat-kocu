@@ -57,7 +57,7 @@ export const veri: Profession = {
           'Model eğitim verisini ezberleyip yeni veriye genelleyemediğinde overfitting olur. Cross-validation ile ölçer; regularization (L1/L2), dropout, daha basit model veya daha fazla veriyle önlerim.', ['Overfitting az öğrenme değildir: yeterince öğrenememe; daha da karmaşık yap; epoch sayısını artır']),
         q('teknik', 'Precision ve recall arasındaki farkı bir örnekle açıklar mısın?',
           ['Precision: precision, kesinlik', 'Recall: recall, duyarlılık, yakala', 'Ödünleşim: ödünleşim, trade, denge, eşik, threshold, ama çöp de art', 'Örnek: örneğin, spam, kanser, dolandırıcılık, diyelim, fraud'],
-          'Precision, pozitif dediklerimizin ne kadarının gerçekten pozitif olduğudur; recall, gerçek pozitiflerin ne kadarını yakaladığımızdır. Örneğin kanser taramasında recall, spam filtresinde precision daha kritiktir. Eşik değeri bu dengeyi ayarlar.', ['Precision ile recall ters tanımlanmaz: recall pozitif dediklerimizin; recall, pozitif dediklerimizin; precision ise gerçek pozitif', 'İkisi arasında ödünleşim vardır: ikisi birlikte artar; ödünleşim yoktur']),
+          'Precision, pozitif dediklerimizin ne kadarının gerçekten pozitif olduğudur; recall, gerçek pozitiflerin ne kadarını yakaladığımızdır. Örneğin kanser taramasında recall, spam filtresinde precision daha kritiktir. Eşik değeri bu dengeyi ayarlar.', ['Precision pozitif dediklerinin doğruluğu, recall gerçek pozitiflerin ne kadarının bulunduğudur: recall pozitif dediklerimizin; recall, pozitif dediklerimizin; precision ise gerçek pozitif', 'İkisi arasında ödünleşim vardır: ikisi birlikte artar; ödünleşim yoktur']),
       ]],
       ['Modelleme Vakası', 'Mid', [
         q('vaka', 'Bir müşteri kaybı (churn) modeli geliştireceksin. Adımların neler?',
@@ -84,7 +84,7 @@ export const urun: Profession = {
       ['Ürün Düşüncesi', 'Junior', [
         q('vaka', 'En sevdiğin uygulamayı seç. Onu nasıl geliştirirsin?',
           ['Kullanıcı segmenti: kullanıcı, segment, persona, benim gibi', 'Problem: problem, sorun, ihtiyaç, pain point', 'Çözüm önerisi: özellik, çözüm, öner', 'Başarı metriği: metrik, ölç, oran, kpi, metric, retention'],
-          'Hedef kullanıcıyı seçer, onların en büyük problemini tanımlarım. 2–3 çözüm fikrini etki/efor ile önceliklendiririm. Başarıyı örneğin haftalık tekrar kullanım oranıyla ölçerim.', ['Kullanıcıyı ve ölçümü atlamak: kullanıcıya hiç sormadan; ölçmeye gerek yok; ne kadar çok özellik']),
+          'Hedef kullanıcıyı seçer, onların en büyük problemini tanımlarım. 2–3 çözüm fikrini etki/efor ile önceliklendiririm. Başarıyı örneğin haftalık tekrar kullanım oranıyla ölçerim.', ['Özelliğe karar verirken kullanıcıya danış ve sonucu ölç: kullanıcıya hiç sormadan; ölçmeye gerek yok; ne kadar çok özellik']),
         q('teknik', 'Bir özellik listesini nasıl önceliklendirirsin?',
           ['Çerçeve: rice, moscow, etki, efor, impact, effort', 'Hedefle bağlantı: hedef, strateji, okr', 'Veri / geri bildirim: veri, geri bildirim, kullanıcı, feedback, data, analytics, müşteri şikâyet, müşteri talep'],
           'Önce şirket hedefleriyle bağlantıya bakarım. RICE gibi bir çerçeveyle erişim, etki, güven ve eforu puanlarım. Kullanıcı geri bildirimi ve veriyle puanları doğrular, sonucu paydaşlarla şeffaf paylaşırım.', ['Öncelik kıdemle belirlenmez: en yüksek sesle; en kıdemli kişinin']),
@@ -127,7 +127,7 @@ export const urun: Profession = {
           'Nitel tarafta kullanıcı görüşmeleri ve kullanılabilirlik testleri ile “neden”i anlarım. Nicel tarafta anketler ve ürün analitiği, ısı haritalarıyla “ne kadar”ı ölçerim. Soruya göre yöntemi seçerim.', ['Tek yöntem odak grubu değildir: tek yöntem odak grubu; aynen yaparsın; test etmeye gerek kalmaz']),
         q('vaka', 'Bir tasarım kararını ikna olmayan bir paydaşa nasıl savunursun?',
           ['Kullanıcı verisi: kullanıcı, veri, araştırma, data, usability', 'İş hedefi: hedef, iş, metrik, conversion, dönüşüm', 'Alternatifler: alternatif, seçenek, versiyon', 'Test önerisi: test, a/b, deneyelim'],
-          'Kararı kullanıcı araştırmasından gelen bulgulara ve iş hedefine bağlarım. Değerlendirdiğim alternatifleri ve neden elendiklerini gösteririm. Anlaşamazsak iki seçeneği A/B testi ile denemeyi öneririm.', ['Savunmadan teslim olmak ya da dayatmak: ne derse onu yaparım; bakmaya gerek yok; en iyisini ben bilirim']),
+          'Kararı kullanıcı araştırmasından gelen bulgulara ve iş hedefine bağlarım. Değerlendirdiğim alternatifleri ve neden elendiklerini gösteririm. Anlaşamazsak iki seçeneği A/B testi ile denemeyi öneririm.', ['Tasarım kararını gerekçesiyle savun; ne hemen vazgeç ne de dayat: ne derse onu yaparım; bakmaya gerek yok; en iyisini ben bilirim']),
       ]],
       ['Akış İyileştirme', 'Mid', [
         q('vaka', 'Bir uygulamanın kayıt akışında terk oranı yüksek. Nasıl iyileştirirsin?',
@@ -174,7 +174,7 @@ export const pazarlama: Profession = {
       ['İçerik Planlama', 'Junior', [
         q('vaka', 'Bir markanın sosyal medya içerik takvimini nasıl planlarsın?',
           ['Hedef / kitle: hedef, kitle, audience, goal, takipçi', 'İçerik sütunları: sütun, tema, kategori, pillar, başlık', 'Sıklık / platform: sıklık, platform, haftada, her gün', 'Ölçüm: etkileşim, erişim, ölç, engagement, reach'],
-          'Önce hedefi ve kitleyi belirlerim. Eğitici, eğlendirici ve ürün odaklı gibi 3–4 içerik sütunu oluştururum. Her platform için haftalık paylaşım sıklığı belirler, etkileşim ve erişime göre takvimi her ay güncellerim.', ['Plansız ve ölçümsüz paylaşım: takvim yapmaya gerek yok; aynı içeriği aynı anda; ne kadar çok paylaşırsam']),
+          'Önce hedefi ve kitleyi belirlerim. Eğitici, eğlendirici ve ürün odaklı gibi 3–4 içerik sütunu oluştururum. Her platform için haftalık paylaşım sıklığı belirler, etkileşim ve erişime göre takvimi her ay güncellerim.', ['İçeriği planla ve sonuçlarını ölç: takvim yapmaya gerek yok; aynı içeriği aynı anda; ne kadar çok paylaşırsam']),
       ]],
       ['Topluluk & Kriz', 'Mid', [
         q('vaka', 'Bir paylaşım yanlış anlaşıldı ve tepki çekiyor. Ne yaparsın?',
@@ -184,7 +184,7 @@ export const pazarlama: Profession = {
       ['Marka Stratejisi', 'Senior', [
         q('vaka', 'Bir markanın sosyal medya stratejisini sıfırdan nasıl kurarsın?',
           ['Hedef kitle: hedef kitle, persona', 'Ölçülebilir hedefler: kpi, ölçülebilir, smart', 'Platform seçimi: platform, channel, kanal', 'İçerik sütunları ve ton: sütun, ton, pillar, voice', 'Ölçüm ve iyileştirme: analiz, iyileştir, optimiz, reporting'],
-          'İşe hedef kitleyi tanımlayıp birkaç persona çıkararak başlarım. Marka bilinirliği ya da trafik gibi ölçülebilir hedefler ve her biri için bir KPI belirlerim. Kitlenin gerçekten vakit geçirdiği platformları seçer, her birine uygun format planlarım. Markanın sesini ve tonunu tanımlar, içerikleri üç dört içerik sütunu etrafında toplarım. Aylık analizle neyin çalıştığına bakar, planı sürekli iyileştiririm.', ['Strateji yerine viral umudu: strateji kurmaya gerek yok; takipçi sayısı tek']),
+          'İşe hedef kitleyi tanımlayıp birkaç persona çıkararak başlarım. Marka bilinirliği ya da trafik gibi ölçülebilir hedefler ve her biri için bir KPI belirlerim. Kitlenin gerçekten vakit geçirdiği platformları seçer, her birine uygun format planlarım. Markanın sesini ve tonunu tanımlar, içerikleri üç dört içerik sütunu etrafında toplarım. Aylık analizle neyin çalıştığına bakar, planı sürekli iyileştiririm.', ['Viral olmayı bekleme, strateji kur: strateji kurmaya gerek yok; takipçi sayısı tek']),
       ]],
     ]),
     track('seo', 'SEO', 'search', 'Arama motoru optimizasyonu', [

@@ -27,6 +27,8 @@ export type AnswerFeedback = {
   missing: string[];
   tip: string;
   ideal: string;
+  /** Key points the user corrected in the self-check: label -> said it or not (see selfCheck.ts). */
+  checks?: Record<string, boolean>;
 };
 
 export type Report = {
@@ -296,7 +298,7 @@ function scoreAnswer(q: Question, raw: string, lang: AnswerLang) {
   let tip: string;
   const gaps = missing.slice(0, 2).join(', ');
   if (mistakes.length > 0)
-    tip = tt(`Burada bir yanlış var: ${mistakes[0]}. Bunu düzeltmek cevabı çok güçlendirir.`, `There is a mistake here: ${mistakes[0]}. Fixing it would make the answer much stronger.`);
+    tip = tt(`Cevabında bir yanlış olabilir. Doğrusu: ${mistakes[0]}.`, `There may be a mistake in your answer. What’s right: ${mistakes[0]}.`);
   else if (wc < 25) tip = tt('Cevap çok kısa. Düşünceni 3–5 cümlede, gerekçesiyle anlat.', 'The answer is too short. Explain your thinking in 3–5 sentences, with your reasoning.');
   else if (missing.length > 0) tip = tt(`Şunlara değinseydin daha güçlü olurdu: ${gaps}.`, `It would be stronger if you had covered: ${gaps}.`);
   else if (q.kind === 'davranissal' && yapi < 75)

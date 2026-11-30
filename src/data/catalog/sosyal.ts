@@ -14,12 +14,12 @@ export const psikoloji: Profession = {
           'BDT, olayların kendisinden çok onları nasıl yorumladığımızın duygu ve davranışlarımızı belirlediğini varsayar. Otomatik düşünceler ve bilişsel çarpıtmalar fark edilip sınanır. Yapılandırılmış, genellikle kısa süreli, ev ödevleri içeren ve kanıta dayalı bir yaklaşımdır.'),
         q('teknik', 'Psikolojik değerlendirmede gizlilik ilkesi ve sınırları nelerdir?',
           ['Gizlilik: gizlilik, mahremiyet, gizli', 'Bilgilendirilmiş onam: onam, bilgilendir', 'Sınırlar: zarar, tehlike, intihar, istisna', 'Yasal yükümlülük: yasal, mahkeme, bildirim'],
-          'Danışanın paylaştıkları gizlidir ve bu, ilk görüşmede bilgilendirilmiş onamla açıklanır. Ancak danışanın kendisine ya da başkasına ciddi zarar verme riski, istismar şüphesi veya mahkeme kararı gibi durumlar gizliliğin yasal istisnalarıdır.', ['Gizliliğin istisnası olmadığı: istisnası yoktur; istisnası yok; gizlilik mutlaktır; kimseye söyleyemez']),
+          'Danışanın paylaştıkları gizlidir ve bu, ilk görüşmede bilgilendirilmiş onamla açıklanır. Ancak danışanın kendisine ya da başkasına ciddi zarar verme riski, istismar şüphesi veya mahkeme kararı gibi durumlar gizliliğin yasal istisnalarıdır.', ['Gizliliğin ciddi zarar riski gibi yasal ve etik istisnaları vardır: istisnası yoktur; istisnası yok; gizlilik mutlaktır; kimseye söyleyemez']),
       ]],
       ['Vaka Yaklaşımı', 'Mid', [
         q('vaka', 'İlk görüşmede danışan intihar düşüncelerinden bahsetti. Ne yaparsın?',
           ['Risk değerlendirmesi: risk, plan, değerlendir', 'Doğrudan sorma: doğrudan sor, açıkça', 'Güvenlik planı: güvenlik planı, destek', 'Yönlendirme / iş birliği: psikiyatri, yönlendir, acil', 'Kayıt / süpervizyon: kayıt, süpervizyon'],
-          'Sakin kalır ve konuyu doğrudan, yargılamadan sorarım; açıkça sormak riski artırmaz. Plan, araç ve geçmiş girişim gibi risk faktörlerini değerlendiririm. Danışanla bir güvenlik planı oluşturur, gerekirse psikiyatriye ya da acile yönlendiririm. Süreci kaydeder ve süpervizyon alırım.', ['İntiharı sormanın riski artırdığı: riski artırır; aklına fikir sok; açıkça sormam; konuyu açmam']),
+          'Sakin kalır ve konuyu doğrudan, yargılamadan sorarım; açıkça sormak riski artırmaz. Plan, araç ve geçmiş girişim gibi risk faktörlerini değerlendiririm. Danışanla bir güvenlik planı oluşturur, gerekirse psikiyatriye ya da acile yönlendiririm. Süreci kaydeder ve süpervizyon alırım.', ['İntihar düşüncesini uygun şekilde sormak riski artırmaz: riski artırır; aklına fikir sok; açıkça sormam; konuyu açmam']),
       ]],
       ['Süpervizyon', 'Senior', [
         q('vaka', 'Süpervizyon verdiğin bir terapistin danışanıyla mesleki sınırları aştığını fark ettin. Ne yaparsın?',
@@ -31,7 +31,7 @@ export const psikoloji: Profession = {
       ['Temeller', 'Junior', [
         q('teknik', 'Bir işe alım testinin geçerli ve güvenilir olması ne demektir?',
           ['Güvenilirlik: güvenilir, tutarlı, tekrar', 'Geçerlilik: geçerli, ölçmesi gereken, validity, ölçmeyi iddia', 'Yordama: iş performansı, yordama, işteki başarı, tahmin', 'Adalet: önyargı, adil'],
-          'Güvenilirlik, testin tutarlı sonuç vermesidir (tekrarlandığında benzer puanlar). Geçerlilik, testin ölçmesi gereken şeyi ölçmesi ve iş performansını yordamasıdır. Ayrıca test farklı gruplara karşı önyargısız ve adil olmalıdır.', ['Geçerlik ile güvenirliği karıştırma: güvenilirlik testin ölçmesi gereken; güvenirlik testin ölçmesi gereken; geçerlilik ise tekrar; geçerlik ise tekrar']),
+          'Güvenilirlik, testin tutarlı sonuç vermesidir (tekrarlandığında benzer puanlar). Geçerlilik, testin ölçmesi gereken şeyi ölçmesi ve iş performansını yordamasıdır. Ayrıca test farklı gruplara karşı önyargısız ve adil olmalıdır.', ['Geçerlik amaçlanan şeyi ölçmek, güvenirlik tutarlı ölçmektir: güvenilirlik testin ölçmesi gereken; güvenirlik testin ölçmesi gereken; geçerlilik ise tekrar; geçerlik ise tekrar']),
       ]],
       ['Örgüt Vakası', 'Mid', [
         q('vaka', 'Bir şirkette çalışan bağlılığı anketinde puanlar çok düştü. Nasıl ilerlersin?',
@@ -75,7 +75,7 @@ export const hukuk: Profession = {
       ['Temeller', 'Junior', [
         q('teknik', 'Anonim şirket ile limited şirket arasındaki temel farklar nelerdir?',
           ['Asgari sermaye: sermaye', 'Ortak sorumluluğu: sorumluluk, kamu borcu, sorumlu, vergi borc', 'Pay devri: pay devri, devir, devret', 'Yönetim organı: yönetim kurulu, müdür'],
-          'Anonim şirkette pay devri daha kolaydır, yönetim yönetim kurulu tarafından yapılır ve halka açılmaya uygundur. Limited şirkette pay devri noter onayı ve genel kurul onayı gerektirir, şirket müdürlerce yönetilir; ortaklar ayrıca şirketin ödenmeyen kamu borçlarından payları oranında sorumlu olabilir. Asgari sermaye tutarları da farklıdır.', ['Limited ortağının sınırsız sorumlu olduğu: borçlarından sınırsız; sınırsız ve şahsen sorumlu; sınırsız sorumlu', 'AŞ pay devrine noter onayı gerektiği: anonim şirkette pay devri noter']),
+          'Anonim şirkette pay devri daha kolaydır, yönetim yönetim kurulu tarafından yapılır ve halka açılmaya uygundur. Limited şirkette pay devri noter onayı ve genel kurul onayı gerektirir, şirket müdürlerce yönetilir; ortaklar ayrıca şirketin ödenmeyen kamu borçlarından payları oranında sorumlu olabilir. Asgari sermaye tutarları da farklıdır.', ['Limited şirket ortağı şirketin genel borçlarından sınırsız sorumlu değildir; kamu borçlarında ayrı kurallar vardır: borçlarından sınırsız; sınırsız ve şahsen sorumlu; sınırsız sorumlu', 'AŞ’de pay devri için genel bir noter onayı şartı yoktur, kurallar payın türüne göre değişir: anonim şirkette pay devri noter']),
         q('teknik', 'Bir sözleşmeyi incelerken öncelikle nelere bakarsın?',
           ['Taraflar ve konu: taraf, konu, kapsam, kiracı, imza yetki', 'Edimler ve süreler: edim, süre, teslim, ödeme', 'Fesih ve cezai şart: fesih, cezai şart', 'Uyuşmazlık çözümü: yetkili mahkeme, tahkim, uyuşmazlık, anlaşmazlık, mahkeme'],
           'Tarafların doğru tanımlandığını ve sözleşmenin konusunu kontrol ederim. Karşılıklı edimleri, ödeme ve teslim sürelerini incelerim. Fesih koşulları, cezai şart ve sorumluluk sınırlamalarına bakar, uyuşmazlıkta yetkili mahkeme veya tahkim hükmünü değerlendiririm.'),
@@ -83,7 +83,7 @@ export const hukuk: Profession = {
       ['Danışmanlık Vakası', 'Mid', [
         q('vaka', 'Müvekkil şirket, bir tedarikçinin sözleşmeyi ihlal ettiğini söylüyor. Nasıl ilerlersin?',
           ['Belge inceleme: sözleşme, yazışma, belge, delil', 'İhlalin tespiti: ihlal, temerrüt', 'İhtar: ihtar, ihtarname, noter', 'Seçenekler: dava, arabuluculuk, uzlaşma, tazminat'],
-          'Önce sözleşmeyi ve tüm yazışmaları inceleyip ihlalin ve zararın delillerini toplarım. Temerrüt koşullarını değerlendirir, gerekirse noter aracılığıyla ihtarname çekerim. Müvekkile zorunlu arabuluculuk, uzlaşma ve dava seçeneklerini maliyet ve süre açısından karşılaştırarak sunarım.', ['Arabuluculuğun gereksiz olduğu: arabuluculuğa gitmek gerekmez; arabuluculuğa gerek yok; ihtar da çekmeye gerek']),
+          'Önce sözleşmeyi ve tüm yazışmaları inceleyip ihlalin ve zararın delillerini toplarım. Temerrüt koşullarını değerlendirir, gerekirse noter aracılığıyla ihtarname çekerim. Müvekkile zorunlu arabuluculuk, uzlaşma ve dava seçeneklerini maliyet ve süre açısından karşılaştırarak sunarım.', ['Bazı ticari davalarda önce arabulucuya başvurmak zorunludur: arabuluculuğa gitmek gerekmez; arabuluculuğa gerek yok; ihtar da çekmeye gerek']),
       ]],
       ['Birleşme & Satın Alma', 'Senior', [
         q('vaka', 'Bir şirket satın alımında hukuki durum tespiti (due diligence) sürecini nasıl yönetirsin?',
@@ -95,17 +95,17 @@ export const hukuk: Profession = {
       ['Temeller', 'Junior', [
         q('teknik', 'Haklı ve geçerli fesih arasındaki fark nedir?',
           ['Haklı fesih: haklı, derhal, ahlak', 'Geçerli fesih: geçerli, performans, işletme gereği', 'Bildirim süresi: bildirim, ihbar', 'Tazminat sonuçları: kıdem, ihbar tazminatı'],
-          'Haklı fesih, ahlak ve iyiniyet kurallarına aykırılık gibi ağır nedenlerle iş sözleşmesinin bildirim süresi beklenmeden derhal sona erdirilmesidir. Geçerli fesih ise performans veya işletme gereklilikleri gibi nedenlerle, bildirim süresine uyularak yapılır. Sonuçlar kıdem ve ihbar tazminatı açısından farklıdır.', ['Haklı ve geçerli feshi karıştırma: geçerli fesihte işveren işçiyi bildirim süresi olmadan; haklı fesihte ise ihbar süresi verilir; haklı fesihte ... ihbar süresi verilir']),
+          'Haklı fesih, ahlak ve iyiniyet kurallarına aykırılık gibi ağır nedenlerle iş sözleşmesinin bildirim süresi beklenmeden derhal sona erdirilmesidir. Geçerli fesih ise performans veya işletme gereklilikleri gibi nedenlerle, bildirim süresine uyularak yapılır. Sonuçlar kıdem ve ihbar tazminatı açısından farklıdır.', ['Geçerli fesihte kural olarak bildirim süresine uyulur; haklı nedenle fesih derhâl yapılabilir: geçerli fesihte işveren işçiyi bildirim süresi olmadan; haklı fesihte ise ihbar süresi verilir; haklı fesihte ... ihbar süresi verilir']),
       ]],
       ['İş Hukuku Vakası', 'Mid', [
         q('vaka', 'Bir çalışan işten çıkarıldığını ve tazminatının ödenmediğini söylüyor. Nasıl ilerlersin?',
           ['Bilgi toplama: sözleşme, bordro, kıdem, belge', 'Fesih türü: fesih, haklı, geçerli', 'Arabuluculuk: arabulucu, zorunlu', 'Süreler: zamanaşımı, süre, hak düşürücü'],
-          'Önce iş sözleşmesi, bordrolar ve fesih bildirimini inceleyip kıdem süresini ve fesih türünü belirlerim. Alacak kalemlerini hesaplarım. İşe iade veya alacak davasından önce zorunlu arabuluculuğa başvururum ve hak düşürücü süreler ile zamanaşımına dikkat ederim.', ['Arabuluculuk ve sürelerin önemsiz olduğu: arabuluculuğa gerek yok; süre sınırı yok; doğrudan dava açılır']),
+          'Önce iş sözleşmesi, bordrolar ve fesih bildirimini inceleyip kıdem süresini ve fesih türünü belirlerim. Alacak kalemlerini hesaplarım. İşe iade veya alacak davasından önce zorunlu arabuluculuğa başvururum ve hak düşürücü süreler ile zamanaşımına dikkat ederim.', ['İşçilik alacağı ve işe iade taleplerinde dava öncesi arabuluculuk ve süreler önemlidir: arabuluculuğa gerek yok; süre sınırı yok; doğrudan dava açılır']),
       ]],
       ['Toplu İşten Çıkarma', 'Senior', [
         q('vaka', 'İşveren müvekkilin toplu işten çıkarma yapmak istiyor. Nelere dikkat etmesini söylersin?',
           ['Toplu çıkarma eşiği: toplu, eşik', 'Bildirim yükümlülüğü: 30 gün, bildirim', 'Sendika ile görüşme: sendika, temsilci', 'İşçi hakları: kıdem, ihbar', 'Objektif ölçütler: ölçüt, ayrımcılık'],
-          'Önce çıkarılacak işçi sayısının işyerindeki işçi sayısına göre kanundaki toplu çıkarma eşiğini aşıp aşmadığına bakarız. Aşıyorsa en az 30 gün önceden sendika temsilcilerine, çalışma bölge müdürlüğüne ve İŞKUR’a yazılı bildirim yapılmalıdır. Sendika temsilcileriyle çıkarmanın önlenmesi ya da etkisinin azaltılması üzerine görüşme yapılması gerekir. İşçilerin kıdem ve ihbar tazminatı gibi hakları eksiksiz ödenmelidir. Kimin çıkarılacağı performans gibi objektif ölçütlerle belirlenmeli, ayrımcılık riski önlenmelidir.', ['Bildirimin gerekmediği: bildirim yapmasına gerek yok; bildirim gerekmez; ertesi gün çıkarabilir']),
+          'Önce çıkarılacak işçi sayısının işyerindeki işçi sayısına göre kanundaki toplu çıkarma eşiğini aşıp aşmadığına bakarız. Aşıyorsa en az 30 gün önceden sendika temsilcilerine, çalışma bölge müdürlüğüne ve İŞKUR’a yazılı bildirim yapılmalıdır. Sendika temsilcileriyle çıkarmanın önlenmesi ya da etkisinin azaltılması üzerine görüşme yapılması gerekir. İşçilerin kıdem ve ihbar tazminatı gibi hakları eksiksiz ödenmelidir. Kimin çıkarılacağı performans gibi objektif ölçütlerle belirlenmeli, ayrımcılık riski önlenmelidir.', ['Toplu işçi çıkarmada en az 30 gün önceden yasal bildirim yapılır: bildirim yapmasına gerek yok; bildirim gerekmez; ertesi gün çıkarabilir']),
       ]],
     ]),
     track('huk-bilisim', 'Bilişim Hukuku & KVKK', 'lock-closed', 'Kişisel veri, uyum, e-ticaret', [
@@ -117,12 +117,12 @@ export const hukuk: Profession = {
       ['Veri İhlali Vakası', 'Mid', [
         q('vaka', 'Bir şirkette müşteri verileri sızdırıldı. Hukuki olarak ne yapılmalı?',
           ['İhlali durdurma: durdur, tespit, kapsam', 'Kurula bildirim: kurul, 72 saat, bildirim', 'İlgili kişilere bildirim: ilgili kişi, müşteri, etkilenen, bilgilendir', 'Kayıt ve önlem: kayıt, önlem, tekrar'],
-          'Önce teknik ekiple ihlali durdurur ve kapsamını tespit ederiz. Kişisel Verileri Koruma Kurulu’na en kısa sürede ve en geç 72 saat içinde bildirim yapılır, etkilenen kişiler de bilgilendirilir. Olay kayıt altına alınır ve tekrarını önleyecek tedbirler belgelenir.', ['Bildirimin zorunlu olmadığı: bildirim yapmak zorunlu değil; bildirim zorunlu değil; haber vermeye gerek yok']),
+          'Önce teknik ekiple ihlali durdurur ve kapsamını tespit ederiz. Kişisel Verileri Koruma Kurulu’na en kısa sürede ve en geç 72 saat içinde bildirim yapılır, etkilenen kişiler de bilgilendirilir. Olay kayıt altına alınır ve tekrarını önleyecek tedbirler belgelenir.', ['Veri ihlali Kurul’a ve etkilenen kişilere bildirilmelidir: bildirim yapmak zorunlu değil; bildirim zorunlu değil; haber vermeye gerek yok']),
       ]],
       ['Uyum Programı', 'Senior', [
         q('vaka', 'Bir şirket için KVKK uyum programını baştan nasıl kurarsın?',
           ['Veri envanteri: envanter', 'Aydınlatma ve rıza: aydınlatma, rıza', 'VERBİS kaydı: verbis', 'Teknik ve idari tedbirler: tedbir, erişim', 'Eğitim ve denetim: eğitim, denetim'],
-          'Önce birimlerle görüşüp hangi kişisel verinin hangi amaçla işlendiğini gösteren bir veri envanteri çıkarırım. Her işleme için hukuki sebebi belirler, aydınlatma metinlerini ve gerekiyorsa açık rıza metinlerini hazırlarım. Şirket yükümlüyse VERBİS kaydını yaparım. Erişim yetkileri, şifreleme ve saklama-imha politikası gibi teknik ve idari tedbirleri hayata geçiririm. Çalışanlara eğitim verir, uyumu düzenli iç denetim ile kontrol ederim.', ['Açık rızanın tek başına yettiği: açık rıza almak yeterli; rıza yeterlidir; tedbirlere gerek yok; envanterine ... gerek yok']),
+          'Önce birimlerle görüşüp hangi kişisel verinin hangi amaçla işlendiğini gösteren bir veri envanteri çıkarırım. Her işleme için hukuki sebebi belirler, aydınlatma metinlerini ve gerekiyorsa açık rıza metinlerini hazırlarım. Şirket yükümlüyse VERBİS kaydını yaparım. Erişim yetkileri, şifreleme ve saklama-imha politikası gibi teknik ve idari tedbirleri hayata geçiririm. Çalışanlara eğitim verir, uyumu düzenli iç denetim ile kontrol ederim.', ['Açık rıza, veri işlemeyi her durumda tek başına hukuka uygun yapmaz: açık rıza almak yeterli; rıza yeterlidir; tedbirlere gerek yok; envanterine ... gerek yok']),
       ]],
     ]),
   ],
