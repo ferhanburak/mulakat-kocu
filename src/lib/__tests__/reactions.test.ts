@@ -1,7 +1,7 @@
 import { findInterviewer } from '@/data/interviewers';
 import { findUnit } from '@/data/professions';
 import { setLang } from '@/lib/i18n';
-import { followUpFor, probeKind, reactionTo } from '@/lib/reactions';
+import { followUpFor, probeKind, reactionTo, ruleSignals } from '@/lib/reactions';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // jest.mock factories run before imports, so the mock has to be required here.
@@ -30,8 +30,8 @@ describe('MLK-MOB-007 interviewer reactions', () => {
     expect(elif.ackWeak.tr).toContain(lines[0]);
   });
 
-  it('asks about a missed key point', () => {
-    const probe = followUpFor(elif, q(), 'GET okur POST yazar, ikisi de istek gönderir.', 'tr');
+  it('asks about a missed key point when the answer matched almost nothing', () => {
+    const probe = followUpFor(elif, q(), 'GET bir şeyleri okur sanırım, ondan başka bir fikrim yok açıkçası.', 'tr');
     expect(probe).toMatch(/^Peki şu konuya da değinir misin: .+\?$/);
     expect(probe).not.toContain('{x}');
   });
@@ -95,5 +95,52 @@ describe('MLK-MOB-007 follow-up questions', () => {
       expect(text).toBeTruthy();
       expect(text).not.toContain('{x}');
     }
+  });
+});
+
+describe('reactions read by the AI or the widened rules', () => {
+  beforeAll(() => setLang('tr'));
+  const behavioural = () => findUnit('backend-1')!.unit.questions.find((x) => x.kind === 'davranissal')!;
+  const elif = findInterviewer('ik');
+
+  it.each([
+    'Sonrasında müşteri bizimle çalışmaya devam etti.',
+    'Böylece sorun çözüldü ve ekip rahatladı.',
+    'O günden beri teslim tarihini hiç kaçırmadık.',
+    'Ekip arkadaşım da memnun kaldı, sonrasinda iletisimimiz duzeldi.',
+  ])('rules see an outcome in "%s"', (sentence) => {
+    expect(ruleSignals(behavioural(), `Bir projede ekip arkadaşımla kapsam konusunda anlaşamadık. Birebir konuştum ve verileri birlikte inceledik. ${sentence}`, 'tr').result).toBe(true);
+  });
+
+  it('rules see reasons without "çünkü"', () => {
+    expect(ruleSignals(behavioural(), 'Önce ölçerim, aksi halde yanlış yeri hızlandırırım.', 'tr').reasoned).toBe(true);
+  });
+
+  it('follows the AI reading over the rules: no result question when the AI saw an outcome', () => {
+    const q = behavioural();
+    const answer = 'Bir projede anlaşamadık, birebir konuştum ve ortak bir karar aldık. Takım ondan beri daha uyumlu.';
+    const read = { ...ruleSignals(q, answer, 'tr'), result: true, concrete: true, content: 0.8, wrongClaim: false };
+    expect(probeKind('ik', q, answer, 'tr', read)).not.toBe('result');
+    expect(probeKind('ik', q, answer, 'tr', { ...read, result: false })).toBe('result');
+  });
+
+  it('pushes back on a wrong claim the AI found, even if the rules missed it', () => {
+    const q = behavioural();
+    const answer = 'Anlaşamayınca konuyu yöneticime şikayet ettim ve arkadaşımı projeden aldırdım, işler düzeldi.';
+    const read = { ...ruleSignals(q, answer, 'tr'), wrongClaim: true };
+    expect(followUpFor(elif, q, answer, 'tr', read)).toBe(elif.probeDoubt.tr);
+  });
+
+  it('rules name a missing point only when they are sure, the AI whenever it fits', () => {
+    const q = findUnit('backend-1')!.unit.questions[0];
+    const answer = 'GET okur POST yazar, ikisi de istek gönderir.';
+    expect(probeKind('ik', q, answer, 'tr')).not.toBe('topic');
+    expect(probeKind('ik', q, answer, 'tr', { ...ruleSignals(q, answer, 'tr'), fromAi: true })).toBe('topic');
+  });
+
+  it('asks the own question when the AI found no key point to name', () => {
+    const q = behavioural();
+    const read = { content: 0, covered: [], missing: [], wrongClaim: false, result: false, reasoned: false, concrete: false, words: 5 };
+    expect(followUpFor(elif, q, 'Bilmiyorum.', 'tr', read)).not.toContain('{x}');
   });
 });

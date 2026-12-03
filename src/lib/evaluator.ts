@@ -29,6 +29,18 @@ export type AnswerFeedback = {
   ideal: string;
   /** Key points the user corrected in the self-check: label -> said it or not (see selfCheck.ts). */
   checks?: Record<string, boolean>;
+  /** The rules' content (içerik) score, 0..100, kept so an AI review can replace it (see aiGrading.ts). */
+  contentScore?: number;
+  /** The AI's reading of the answer, when it was graded with AI. */
+  ai?: AiReview;
+};
+
+export type AiReview = {
+  /** Key point labels the AI found in the answer. */
+  covered: string[];
+  wrongClaim: boolean;
+  /** What is wrong, in Turkish, when wrongClaim is true. */
+  reason: string;
 };
 
 export type Report = {
@@ -48,6 +60,8 @@ export type Report = {
   verdict?: string;
   /** Answered against the clock (timed mode). */
   timed?: boolean;
+  /** AI grading: done (scores include it), or why it couldn't run. Absent: not tried. */
+  aiStatus?: 'done' | 'limit' | 'unavailable';
 };
 
 export type AnswerLang = 'tr' | 'en';
@@ -73,9 +87,20 @@ const RULES: Record<
       durum: ['durum', 'projede', 'çalışırken', 'şirkette', 'bir gün', 'geçen', 'önceki', 'ekibimde', 'bir keresinde'],
       gorev: ['görev', 'amacım', 'hedef', 'sorumluluğum', 'gerekiyordu', 'benden beklenen', 'rolüm'],
       aksiyon: ['yaptım', 'ettim', 'kurdum', 'önerdim', 'konuştum', 'başlattım', 'hazırladım', 'çözdüm', 'düzenledim', 'analiz ettim', 'yönettim', 'geliştirdim', 'aldım', 'verdim', 'üstlendim'],
-      sonuc: ['sonuç', 'sonunda', 'başardık', 'arttı', 'azaldı', 'tamamladık', 'öğrendim', '%', 'teslim ettik', 'kazandık', 'düştü', 'yükseldi'],
+      // How it turned out, in the many ways people say it (also typed without Turkish letters).
+      sonuc: [
+        'sonuç', 'sonuc', 'sonunda', 'nihayet', 'sonrasında', 'sonrasinda', 'ondan sonra', 'o günden', 'o gunden', 'o zamandan', 'artık', 'artik',
+        'böylece', 'boylece', 'bu sayede', 'sayesinde', 'netice', 'başardı', 'basardi', 'başardık', 'basardik', 'başardım', 'basardim',
+        'arttı', 'artti', 'azaldı', 'azaldi', 'düştü', 'dustu', 'yükseldi', 'yukseldi', 'iyileşti', 'iyilesti', 'düzeldi', 'duzeldi',
+        'çözüldü', 'cozuldu', 'çözdük', 'cozduk', 'hallettik', 'hallettim', 'halloldu', 'tamamlandı', 'tamamlandi', 'tamamladık', 'tamamladik',
+        'tamamladım', 'tamamladim', 'bitirdik', 'bitirdim', 'teslim ettik', 'teslim ettim', 'yetiştirdik', 'yetistirdik', 'kazandık', 'kazandik',
+        'kazandım', 'kazandim', 'memnun kaldı', 'memnun kaldi', 'memnun oldu', 'teşekkür etti', 'tesekkur etti', 'takdir', 'ödül', 'odul', 'terfi',
+        'öğrendim', 'ogrendim', 'öğrendik', 'ogrendik', 'ders çıkardım', 'ders cikardim', 'fark ettim', 'tasarruf', 'hızlandı', 'hizlandi',
+        'kısaldı', 'kisaldi', 'yarıya', 'yariya', 'geri döndü', 'geri dondu', 'devam etti', '%',
+      ],
     },
-    example: /örneğin|mesela|bir keresinde|geçen yıl|projede|önceki işimde|bir projede/,
+    example:
+      /örneğin|ornegin|mesela|bir keresinde|bir seferinde|bir defasında|bir defasinda|geçen (?:yıl|ay|hafta|dönem)|gecen (?:yil|ay|hafta|donem)|projede|önceki (?:işimde|şirketimde)|onceki (?:isimde|sirketimde)|eski (?:işimde|isimde)|staj|okulda|üniversitede|universitede|bitirme projesi|dönem projesi|donem projesi|bir müşteri|bir musteri|(?:^|\s)(?:iki|üç|uc|dört|dort|beş|bes|altı|alti|yedi|sekiz|dokuz|on|yirmi|otuz|elli|yüz|yuz|bin) (?:gün|gun|hafta|ay|yıl|yil|kişi|kisi|saat|dakika|müşteri|musteri|proje)/,
   },
   en: {
     locale: 'en-US',
@@ -86,9 +111,16 @@ const RULES: Record<
       durum: ['when i was', 'in my last', 'in my previous', 'at my previous', 'at my last', 'last year', 'once', 'we were', 'our team', 'the project', 'situation', 'at the time'],
       gorev: ['my task', 'my goal', 'my role', 'i was responsible', 'i had to', 'i needed to', 'the goal was', 'we needed to', 'objective', 'responsib'],
       aksiyon: [/\bi (?:\w+ed|built|set up|led|wrote|met|spoke|took|made|ran|chose|drove|brought|sought|began|found|gave|held|kept|broke|put)\b/, 'we decided', 'i decided'],
-      sonuc: ['as a result', 'in the end', 'which led to', 'resulted in', 'we delivered', 'i learned', 'increased', 'reduced', 'improved', 'saved', 'cut ', 'grew', 'percent', '%', 'on time'],
+      sonuc: [
+        'as a result', 'in the end', 'eventually', 'finally', 'afterwards', 'since then', 'ever since', 'from then on', 'which led to', 'led to',
+        'resulted in', 'the result', 'the outcome', 'thanks to', 'we delivered', 'delivered', 'shipped', 'launched', 'finished', 'completed',
+        'solved', 'fixed', 'resolved', 'worked out', 'i learned', 'we learned', 'taught me', 'increased', 'decreased', 'reduced', 'improved',
+        'saved', 'cut ', 'grew', 'dropped', 'went up', 'went down', 'doubled', 'halved', 'percent', '%', 'on time', 'promoted', 'praised',
+        'thanked', 'was happy', 'were happy', 'satisfied', 'now we', 'no longer',
+      ],
     },
-    example: /for example|for instance|such as|e\.g\.|in my last|in my previous|at my previous|last year|\bonce\b|when i was/,
+    example:
+      /for example|for instance|such as|e\.g\.|in my last|in my previous|at my previous|my last job|my previous job|last (?:year|month|week|semester)|\bonce\b|when i was|internship|at school|in college|at university|a client|one client|a customer|\b(?:two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|hundred|thousand) (?:days|weeks|months|years|people|hours|minutes|customers|clients|projects)\b/,
   },
 };
 
@@ -406,6 +438,7 @@ export async function evaluateSession(
       missing: r.missing,
       tip: r.tip,
       ideal: it.question.ideal,
+      contentScore: r.cats.icerik,
     })),
   };
 }
