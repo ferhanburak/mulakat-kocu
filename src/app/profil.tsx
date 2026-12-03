@@ -33,7 +33,7 @@ export default function ProfileScreen() {
   const t = useT();
   const lang = useLang();
   const theme = useTheme();
-  const { xp, streak, stats, unlocked, reminder, bestByUnit, setReminder, voice, setVoice, session, profile, signOut, interviewer, setInterviewer } =
+  const { xp, streak, stats, unlocked, reminder, bestByUnit, setReminder, voice, setVoice, session, profile, signOut, interviewer, setInterviewer, aiGrading, setAiGrading } =
     store;
   const account = session?.mode === 'user' ? session.account : null;
   const target = profile ? findTrack(profile.trackId) : undefined;
@@ -336,6 +336,33 @@ export default function ProfileScreen() {
               thumbColor="#fff"
             />
           </View>
+          {account && (
+            <View style={[styles.row, styles.rowDivider]}>
+              <View style={[styles.rowIcon, { backgroundColor: colors.primary + '1A' }]}>
+                <Ionicons name="sparkles" size={20} color={colors.primary} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <T w="black" size={15}>
+                  {t('Yapay zekâ değerlendirmesi', 'AI grading')}
+                </T>
+                <T w="semibold" size={12} color={colors.muted}>
+                  {t(
+                    'Mülakat cevapların puanlanmak için yapay zekâ servisine (Cloudflare, gerekirse Google) gönderilir.',
+                    'Your interview answers are sent to an AI service (Cloudflare, or Google if needed) to be graded.',
+                  )}
+                </T>
+              </View>
+              <Switch
+                value={aiGrading === true}
+                onValueChange={(on) => {
+                  tap();
+                  setAiGrading(on);
+                }}
+                trackColor={{ true: colors.primary, false: colors.border }}
+                thumbColor="#fff"
+              />
+            </View>
+          )}
         </Card>
 
         <View style={styles.achHead}>

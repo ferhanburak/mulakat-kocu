@@ -9,6 +9,7 @@ import { loadLang, pick, tt, useLang } from './i18n';
 import { hasPendingPush, markPending, pullProgress, pushProgress } from './cloud';
 import { cancelReminders, scheduleReminders } from './reminders';
 import { withCheck, type CheckTarget } from './selfCheck';
+import { withAiResult, type AiResult } from './aiGrading';
 import { loadThemePref, useTheme, type Scheme } from './theme';
 
 export type Progress = {
@@ -40,6 +41,8 @@ export type Progress = {
   interviewer: InterviewerId;
   /** Timed mode: each answer has a time limit (TIMED_SECONDS). */
   timed: boolean;
+  /** Agreed to send answers for AI grading (aiGrading.ts). Absent: not asked yet. */
+  aiGrading?: boolean;
 };
 
 export type Session = { mode: 'user'; account: Account } | { mode: 'guest'; since: string } | null;
@@ -100,6 +103,22 @@ export function applyCheck<S extends Pick<Progress, 'daily' | 'reports'>>(s: S, 
         ? { ...r, answers: r.answers.map((a) => (a.questionId === target.questionId ? withCheck(a, label, said) : a)) }
         : r,
     ),
+  };
+}
+
+/**
+ * Puts an AI result on a saved report. A higher score also counts for the unit's best (so it can
+ * unlock the next unit); a lower one doesn't take an earned best away. XP stays as awarded.
+ */
+export function withAiReport<S extends Pick<Progress, 'reports' | 'bestByUnit' | 'stats'>>(s: S, reportId: string, res: AiResult): S {
+  const old = s.reports.find((r) => r.id === reportId);
+  if (!old || old.aiStatus === 'done') return s;
+  const r = withAiResult(old, res);
+  return {
+    ...s,
+    reports: s.reports.map((x) => (x.id === reportId ? r : x)),
+    bestByUnit: { ...s.bestByUnit, [r.unitId]: Math.max(s.bestByUnit[r.unitId] ?? 0, r.overall) },
+    stats: { ...s.stats, bestInterview: Math.max(s.stats.bestInterview, r.overall) },
   };
 }
 
@@ -216,6 +235,9 @@ type Ctx = Progress & {
   setReminder: (r: Partial<Progress['reminder']>) => void;
   setVoice: (on: boolean) => void;
   setTimed: (on: boolean) => void;
+  setAiGrading: (on: boolean) => void;
+  /** Stores an AI grading result on a report (scores change, XP doesn't). */
+  applyAiResult: (reportId: string, res: AiResult) => void;
   startGuest: () => void;
   /** Call after sign-in or sign-up; loads the cloud copy (or uploads guest progress). Resolves to whether a profile exists. */
   signedIn: (account: Account) => Promise<boolean>;
@@ -415,6 +437,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const setVoice = useCallback((on: boolean) => setState((s) => ({ ...s, voice: on })), []);
   const setTimed = useCallback((on: boolean) => setState((s) => ({ ...s, timed: on })), []);
+  const setAiGrading = useCallback((on: boolean) => setState((s) => ({ ...s, aiGrading: on })), []);
+  const applyAiResult = useCallback((reportId: string, res: AiResult) => setState((s) => withAiReport(s, reportId, res)), []);
 
   // Session and profile. Guest progress is kept when the guest signs up, so nothing is lost.
   const startGuest = useCallback(() => setState((s) => ({ ...s, session: { mode: 'guest', since: new Date().toISOString() } })), []);
@@ -497,6 +521,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setReminder,
       setVoice,
       setTimed,
+      setAiGrading,
+      applyAiResult,
       startGuest,
       signedIn,
       signOut,
@@ -507,7 +533,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       isUnlocked: (unitIds, index) => index === 0 || (state.bestByUnit[unitIds[index - 1]] ?? 0) >= PASS_SCORE,
       reset: () => setState(EMPTY),
     }),
-    [state, ready, scheme, toasts, dismissToast, addReport, addQuizResult, addDailyResult, checkPoint, recordQuizAnswer, addReviewResult, setReminder, setVoice, setTimed, startGuest, signedIn, signOut, saveProfile, renameAccount, setInterviewer],
+    [state, ready, scheme, toasts, dismissToast, addReport, addQuizResult, addDailyResult, checkPoint, recordQuizAnswer, addReviewResult, setReminder, setVoice, setTimed, setAiGrading, applyAiResult, startGuest, signedIn, signOut, saveProfile, renameAccount, setInterviewer],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

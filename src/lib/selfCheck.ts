@@ -19,16 +19,21 @@ export type CheckPoint = {
   said: boolean;
 };
 
+/** Key points found in the answer: the AI's reading when there is one, otherwise the rules'. */
+const foundIn = (a: AnswerFeedback) => a.ai?.covered ?? a.covered;
+
 /** The answer's key points. The order doesn't depend on corrections, so rows stay put when tapped. */
 export function checkPoints(a: AnswerFeedback): CheckPoint[] {
-  const point = (label: string, found: boolean): CheckPoint => ({ label, found, said: a.checks?.[label] ?? found });
-  return [...a.covered.map((l) => point(l, true)), ...a.missing.map((l) => point(l, false))];
+  const found = foundIn(a);
+  const all = [...a.covered, ...a.missing];
+  const point = (label: string, f: boolean): CheckPoint => ({ label, found: f, said: a.checks?.[label] ?? f });
+  return [...all.filter((l) => found.includes(l)).map((l) => point(l, true)), ...all.filter((l) => !found.includes(l)).map((l) => point(l, false))];
 }
 
 /** Marks a key point as said or not. Going back to what the evaluator found removes the correction. */
 export function withCheck(a: AnswerFeedback, label: string, said: boolean): AnswerFeedback {
   const { [label]: _, ...rest } = a.checks ?? {};
-  const checks = said === a.covered.includes(label) ? rest : { ...rest, [label]: said };
+  const checks = said === foundIn(a).includes(label) ? rest : { ...rest, [label]: said };
   const { checks: _old, ...plain } = a;
   return Object.keys(checks).length > 0 ? { ...plain, checks } : plain;
 }

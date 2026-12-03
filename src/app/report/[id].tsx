@@ -21,6 +21,7 @@ import {
   type IconName,
   themedStyles,
 } from '@/components/ui';
+import { AiGradingCard } from '@/components/AiGradingCard';
 import { AnswerReview } from '@/components/AnswerReview';
 import { findInterviewer } from '@/data/interviewers';
 import { findUnit } from '@/data/professions';
@@ -111,6 +112,7 @@ export default function ReportScreen() {
               })()}
             </FadeIn>
           )}
+          <AiGradingCard report={r} />
           <FadeIn delay={150}>
             <Card>
               <T w="black" size={17} style={{ marginBottom: 14 }}>
@@ -218,7 +220,7 @@ export default function ReportScreen() {
 
 function ListCard({ title, icon, color, items }: { title: string; icon: IconName; color: string; items: string[] }) {
   return (
-    <Card style={{ marginTop: 14 }}>
+    <Card>
       <View style={styles.listHead}>
         <View style={[styles.listIcon, { backgroundColor: color + '1A' }]}>
           <Ionicons name={icon} size={18} color={color} />

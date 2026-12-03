@@ -21,7 +21,8 @@ import { findUnit, type QuestionKind } from '@/data/professions';
 import { useAccess } from '@/lib/access';
 import { evaluateSession } from '@/lib/evaluator';
 import { sessionQuestions } from '@/lib/interview';
-import { followUpFor, reactionTo } from '@/lib/reactions';
+import { readTurnWithAi } from '@/lib/aiGrading';
+import { followUpFor, reactionTo, ruleSignals, type TurnSignals } from '@/lib/reactions';
 import { pick, upper, useLang, useT, type Bi } from '@/lib/i18n';
 import { speak, stopSpeaking } from '@/lib/voice';
 import { TIMED_BONUS_XP, TIMED_SECONDS, useStore } from '@/lib/store';
@@ -38,7 +39,7 @@ export default function SessionScreen() {
   const insets = useSafeAreaInsets();
   const { unitId } = useLocalSearchParams<{ unitId: string }>();
   const found = findUnit(unitId);
-  const { addReport, voice, setVoice, interviewer: interviewerId, timed: timedPref } = useStore();
+  const { addReport, voice, setVoice, interviewer: interviewerId, timed: timedPref, session, aiGrading } = useStore();
   // Fixed for the whole interview, so toggling the setting elsewhere can't change it midway.
   const [timed] = useState(timedPref);
   const t = useT();
@@ -54,6 +55,12 @@ export default function SessionScreen() {
   const [busy, setBusy] = useState(false);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [ending, setEnding] = useState(false);
+  /** An answer being read by the AI: shown at once while the interviewer "types". */
+  const [pending, setPending] = useState<string | null>(null);
+  /** The AI's reading of each question's answer, by question index (see aiGrading.readTurnWithAi). */
+  const [reads, setReads] = useState<Record<number, TurnSignals>>({});
+  /** AI for live turns: signed-in users who agreed to AI grading, until today's allowance runs out. */
+  const aiTurns = useRef(session?.mode === 'user' && aiGrading === true);
   const appLang = useLang();
   // The character's question set for this unit (in the app language).
   const questions = useMemo(() => sessionQuestions(unitId, interviewer.id), [unitId, interviewer.id, appLang]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -69,7 +76,21 @@ export default function SessionScreen() {
   };
   const intro = interviewer.intro[lang][0];
   /** The interviewer's reaction to answer `i - 1`, before question `i`. */
-  const ackFor = (i: number) => reactionTo(interviewer, questions[i - 1], answers[i - 1] ?? '', lang, i - 1);
+  const ackFor = (i: number) => {
+    const q = questions[i - 1];
+    const answer = answers[i - 1] ?? '';
+    const read = reads[i - 1];
+    // After a follow-up reply, the rules read the whole answer, keeping what the AI already found.
+    const merged =
+      read && followUps[i - 1]?.reply !== undefined
+        ? (() => {
+            const r = ruleSignals(q, answer, lang);
+            const covered = [...new Set([...read.covered, ...r.covered])];
+            return { ...r, covered, missing: r.missing.filter((m) => !covered.includes(m)), content: Math.max(r.content, read.content) };
+          })()
+        : read;
+    return reactionTo(interviewer, q, answer, lang, i - 1, merged);
+  };
 
   // Read each newly revealed question aloud; stop talking when leaving the screen.
   useEffect(() => {
@@ -100,7 +121,7 @@ export default function SessionScreen() {
 
   const total = questions.length;
   const words = draft.trim().split(/\s+/).filter(Boolean).length;
-  const waitingForAnswer = shownCount > answers.length;
+  const waitingForAnswer = shownCount > answers.length && pending === null;
   const currentQ = questions[shownCount - 1];
   const current = answers.length;
   const probing = followUps[current] !== undefined && followUps[current].reply === undefined;
@@ -115,8 +136,23 @@ export default function SessionScreen() {
     setSpeakingId(null);
     const text = draft.trim();
     setDraft('');
+    const q = questions[current];
+    const first = !force && !probing && !followUps[current];
+    // The AI reads the answer while the interviewer "types"; without it (or if it is slow) the rules decide.
+    let read: TurnSignals | undefined;
+    // Only first answers are read (one request per question); a reply to the follow-up uses the rules.
+    if (aiTurns.current && first && text) {
+      setPending(text);
+      setTyping(true);
+      const res = await readTurnWithAi(q, text);
+      if (res === 'limit') aiTurns.current = false;
+      else if (res) read = res;
+      setTyping(false);
+      setPending(null);
+      if (read) setReads((r) => ({ ...r, [current]: read! }));
+    }
     // First answer to a question: the character may follow up once before moving on.
-    const probe = !force && !probing && !followUps[current] ? followUpFor(interviewer, questions[current], text, lang) : null;
+    const probe = first ? followUpFor(interviewer, q, text, lang, read) : null;
     if (probe) {
       setFollowUps((f) => ({ ...f, [current]: { first: text, probe } }));
       if (voice) say(`probe-${current}`, probe);
@@ -152,7 +188,7 @@ export default function SessionScreen() {
 
   // Timed mode: a fresh countdown for every answer prompt (each question, and a follow-up).
   const promptKey = `${shownCount}-${answers.length}-${Object.keys(followUps).length}`;
-  const awaiting = shownCount > answers.length && !ending;
+  const awaiting = shownCount > answers.length && !ending && pending === null;
   useEffect(() => {
     if (!timed || !awaiting) return;
     // Resetting the countdown for a new prompt is part of this timer.
@@ -274,6 +310,7 @@ export default function SessionScreen() {
             ) : (
               answers[i] !== undefined && <Bubble who="me">{answers[i] || timeUp}</Bubble>
             )}
+            {pending !== null && i === current && <Bubble who="me">{pending}</Bubble>}
           </View>
         ))}
         {ending && <Bubble who="ai">{interviewer.outro[lang]}</Bubble>}
