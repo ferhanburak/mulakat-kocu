@@ -32,15 +32,17 @@ E-posta: [iletişim e-postası]
 - **İlerlemeni saklamak ve cihazlar arasında eşitlemek, cevaplarını değerlendirip rapor üretmek:** Sözleşmenin ifası (KVKK m.5/2-c; GDPR m.6/1-b).
 - **Güvenlik, kötüye kullanımın önlenmesi, yasal yükümlülükler:** Meşru menfaat ve hukuki yükümlülük (KVKK m.5/2-ç, f; GDPR m.6/1-c, f).
 
-Cevapların şu an cihazında, kural tabanlı bir sistemle değerlendirilir; üçüncü taraf bir yapay zekâ hizmetine gönderilmez. Bu değişirse bu metni güncelleyip seni önceden bilgilendiririz.
+Cevapların önce cihazında, kural tabanlı bir sistemle değerlendirilir. **Yapay zekâ değerlendirmesi** isteğe bağlıdır: yalnızca hesabın varsa ve raporda ya da Profil'de açarsan, mülakat cevapların, soruları ve örnek cevaplarla birlikte puanlanmak için yapay zekâ hizmetine gönderilir (açık rıza, KVKK m.5/1 ve m.9; GDPR m.6/1-a). Adın, e-postan veya hesap kimliğin bu hizmete gönderilmez. Bu ayarı istediğin zaman Profil'den kapatabilirsin. Cevaplarına ad, telefon gibi kişisel bilgi yazmamanı öneririz.
 
 ## 4. Verileri kimlerle paylaşıyoruz?
 
 Verilerini satmıyor ve reklam amacıyla paylaşmıyoruz. Yalnızca hizmeti sunmak için çalıştığımız altyapı sağlayıcısına aktarılır:
 
 - **Supabase Inc.:** Kimlik doğrulama ve veritabanı hizmeti. Veriler Avrupa Birliği'nde (Almanya, Frankfurt) bulunan sunucularda saklanır.
+- **Cloudflare, Inc. (Workers AI):** Yalnızca yapay zekâ değerlendirmesini açtıysan, cevapların puanlanması için. Cloudflare bu içeriği saklamadığını ve model eğitiminde kullanmadığını belirtir.
+- **Google LLC (Gemini API):** Yalnızca yapay zekâ değerlendirmesini açtıysan ve Cloudflare o an hizmet veremiyorsa. Google, ücretsiz kullanımda gönderilen içeriği hizmetlerini geliştirmek için kullanabilir ve insanlar tarafından incelenebilir. *(Bu sağlayıcı kullanılacaksa hukukçu kontrolü gerekir.)*
 
-Bu sağlayıcı yurt dışında bulunduğundan veri aktarımı KVKK m.9 kapsamında [açık rızan / Kurul'a bildirilmiş standart sözleşme] ile yapılır. *(Hukukçu kontrolü gereken madde.)*
+Bu sağlayıcılar yurt dışında bulunduğundan veri aktarımı KVKK m.9 kapsamında [açık rızan / Kurul'a bildirilmiş standart sözleşme] ile yapılır. *(Hukukçu kontrolü gereken madde.)*
 
 Yasal bir zorunluluk olduğunda yetkili kamu kurumlarıyla paylaşabiliriz.
 
@@ -72,7 +74,7 @@ Veriler şifreli bağlantı (HTTPS) üzerinden iletilir. Sunucudaki veriye her k
 
 ## 9. Çocuklar
 
-Uygulama 16 yaş altındaki kişilere yönelik değildir. 16 yaş altında olduğunu fark ettiğimiz hesapları sileriz.
+Uygulama 18 yaş altındaki kişilere yönelik değildir. 18 yaş altında olduğunu fark ettiğimiz hesapları sileriz.
 
 ## 10. Değişiklikler
 

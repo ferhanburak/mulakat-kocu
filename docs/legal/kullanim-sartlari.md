@@ -13,7 +13,7 @@ Uygulama, mülakatlara hazırlanman için soru bankası, mülakat simülasyonu, 
 ## 2. Hesap
 
 - Hesap açarken doğru bilgi vermeyi ve şifreni gizli tutmayı kabul edersin. Hesabındaki işlemlerden sen sorumlusun.
-- Uygulamayı kullanmak için en az 16 yaşında olmalısın.
+- Uygulamayı kullanmak için en az 18 yaşında olmalısın.
 - Hesabını istediğin zaman uygulama içinden silebilirsin (Profil → Hesap → Hesabımı sil).
 - Misafir modunda belirli özellikler ve mülakat sayısı sınırlıdır.
 

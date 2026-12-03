@@ -32,15 +32,17 @@ Email: [contact email]
 - **To store and sync your progress, evaluate your answers and create reports:** performance of a contract (KVKK art. 5/2-c; GDPR art. 6(1)(b)).
 - **Security, preventing abuse and legal obligations:** legitimate interests and legal obligation (KVKK art. 5/2-ç, f; GDPR art. 6(1)(c), (f)).
 
-Your answers are currently evaluated by a rule-based system on your device; they are not sent to any third-party AI service. If this changes, we will update this policy and tell you in advance.
+Your answers are first evaluated by a rule-based system on your device. **AI grading** is optional: only if you have an account and turn it on (in a report or in Profile), your interview answers are sent, with the questions and example answers, to an AI service to be graded (explicit consent, KVKK art. 5/1 and 9; GDPR art. 6/1-a). Your name, email and account ID are not sent to it. You can turn it off in Profile at any time. We recommend not putting personal details such as your name or phone number in your answers.
 
 ## 4. Who we share it with
 
 We don't sell your data or share it for advertising. It is only transferred to the infrastructure provider we use to run the service:
 
 - **Supabase Inc.:** authentication and database. Data is stored on servers in the European Union (Frankfurt, Germany).
+- **Cloudflare, Inc. (Workers AI):** only if you turned on AI grading, to grade your answers. Cloudflare states that it does not keep this content or use it to train models.
+- **Google LLC (Gemini API):** only if you turned on AI grading and Cloudflare can't serve at that moment. On free use, Google may use the content sent to improve its services, and people may review it. *(Needs a lawyer's review if this provider is used.)*
 
-Because this provider is outside Turkey, the transfer under KVKK art. 9 is based on [your explicit consent / standard contractual clauses notified to the Authority]. *(Clause to be reviewed by a lawyer.)*
+Because these providers are outside Turkey, the transfer under KVKK art. 9 is based on [your explicit consent / standard contractual clauses notified to the Authority]. *(Clause to be reviewed by a lawyer.)*
 
 We may share data with competent authorities where the law requires it.
 
@@ -72,7 +74,7 @@ Data is sent over encrypted connections (HTTPS). On the server, each user can on
 
 ## 9. Children
 
-The App is not intended for people under 16. We delete accounts we learn belong to someone under 16.
+The App is not intended for people under 18. We delete accounts we learn belong to someone under 18.
 
 ## 10. Changes
 

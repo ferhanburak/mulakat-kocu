@@ -13,7 +13,7 @@ The App helps you prepare for job interviews with a question bank, interview sim
 ## 2. Your account
 
 - You agree to give accurate information and keep your password secret. You are responsible for activity on your account.
-- You must be at least 16 to use the App.
+- You must be at least 18 to use the App.
 - You can delete your account at any time in the App (Profile → Account → Delete my account).
 - Guest mode has limited features and a limited number of interviews.
 
