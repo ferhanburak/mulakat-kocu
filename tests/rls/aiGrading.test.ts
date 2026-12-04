@@ -26,11 +26,10 @@ afterAll(async () => {
 
 describeDb('AI grading allowance is only for the Edge Function', () => {
   it('users and guests can neither read the usage nor spend allowance', async () => {
+    // One query per transaction: after a denied query, Postgres refuses the rest of it (25P02).
     for (const who of [alice, null]) {
-      await as(db, who, async () => {
-        expect(await errorCode(db.query('select * from public.ai_grading_usage'))).toBe(DENIED);
-        expect(await errorCode(db.query("select public.take_ai_grading($1, 'report', 10)", [alice]))).toBe(DENIED);
-      });
+      expect(await as(db, who, () => errorCode(db.query('select * from public.ai_grading_usage')))).toBe(DENIED);
+      expect(await as(db, who, () => errorCode(db.query("select public.take_ai_grading($1, 'report', 10)", [alice])))).toBe(DENIED);
     }
   });
 
