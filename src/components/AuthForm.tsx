@@ -2,6 +2,7 @@ import { AuthError, resendConfirmation, signInWithGoogle } from '@/lib/auth';
 import { useStore } from '@/lib/store';
 import { tt, useT } from '@/lib/i18n';
 import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
 import { useEffect, useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import {
   KeyboardAvoidingView,
@@ -170,10 +171,15 @@ export function GoogleButton() {
       >
         <Ionicons name={adult ? 'checkbox' : 'square-outline'} size={22} color={adult ? colors.primary : colors.muted} />
         <T w="semibold" size={13} color={colors.muted} style={{ flex: 1, lineHeight: 18 }}>
-          {t(
-            '18 yaşından büyüğüm; Kullanım Şartları ve Gizlilik Politikası’nı kabul ediyorum.',
-            'I am 18 or older and I accept the Terms of Use and Privacy Policy.',
-          )}
+          {t('18 yaşından büyüğüm; ', 'I am 18 or older and I accept the ')}
+          <T w="extrabold" size={13} color={colors.primary} onPress={() => router.push('/yasal/kullanim-sartlari')} accessibilityRole="link">
+            {t('Kullanım Şartları', 'Terms of Use')}
+          </T>
+          {t(' ve ', ' and ')}
+          <T w="extrabold" size={13} color={colors.primary} onPress={() => router.push('/yasal/gizlilik')} accessibilityRole="link">
+            {t('Gizlilik Politikası', 'Privacy Policy')}
+          </T>
+          {t('’nı kabul ediyorum.', '.')}
         </T>
       </Pressable>
       <Button

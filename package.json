@@ -48,6 +48,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
+    "legal": "node scripts/legal.mjs",
     "test": "jest",
     "test:hub": "node -e \"require('fs').mkdirSync('test-results',{recursive:true})\" && jest --ci --json --outputFile=test-results/test-hub-unit.json"
   },

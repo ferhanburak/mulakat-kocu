@@ -17,7 +17,7 @@ import { StoreProvider, useStore } from '@/lib/store';
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 /** Screens reachable without a session. */
-const PUBLIC = ['hosgeldin', 'kayit', 'giris', 'sifre-sifirla', 'sifre-yenile', 'giris-tamam'];
+const PUBLIC = ['hosgeldin', 'kayit', 'giris', 'sifre-sifirla', 'sifre-yenile', 'giris-tamam', 'yasal'];
 
 /**
  * Sends visitors without a session to the welcome screen and new users to profile
@@ -80,6 +80,7 @@ function Shell() {
         <Stack.Screen name="hatalar" options={{ headerShown: false }} />
         <Stack.Screen name="meslekler" options={{ headerShown: false }} />
         <Stack.Screen name="ilerleme" options={{ headerShown: false }} />
+        <Stack.Screen name="yasal/[doc]" options={{ headerShown: false }} />
         <Stack.Screen name="report/[id]" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
       </Stack>
     </>

@@ -478,6 +478,18 @@ export default function ProfileScreen() {
             )}
           </Card>
         )}
+        <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 18, marginTop: 22 }}>
+          <Pressable onPress={() => router.push('/yasal/kullanim-sartlari')} hitSlop={8} accessibilityRole="link">
+            <T w="bold" size={12} color={colors.muted}>
+              {t('Kullanım Şartları', 'Terms of Use')}
+            </T>
+          </Pressable>
+          <Pressable onPress={() => router.push('/yasal/gizlilik')} hitSlop={8} accessibilityRole="link">
+            <T w="bold" size={12} color={colors.muted}>
+              {t('Gizlilik Politikası', 'Privacy Policy')}
+            </T>
+          </Pressable>
+        </View>
       </View>
     </ScrollView>
   );
