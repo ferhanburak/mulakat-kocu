@@ -1,10 +1,10 @@
 # Privacy Policy
 
-> **Draft.** Have it reviewed by a lawyer before release. Fill in the fields in square brackets `[...]`. Replace "Interview Coach" once the app name is final.
+> **Draft.** Have it reviewed by a lawyer before release. Fill in the fields in square brackets `[...]`.
 
 Last updated: 2026-12-05
 
-This policy explains which personal data the **Interview Coach** mobile app ("the App") processes, why, and what your rights are. It is written to meet Turkey's Personal Data Protection Law No. 6698 (KVKK) and, where it applies, the EU General Data Protection Regulation (GDPR).
+This policy explains which personal data the **Prova** mobile app ("the App") processes, why, and what your rights are. It is written to meet Turkey's Personal Data Protection Law No. 6698 (KVKK) and, where it applies, the EU General Data Protection Regulation (GDPR).
 
 ## 1. Who is responsible
 

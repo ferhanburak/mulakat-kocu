@@ -1,10 +1,10 @@
 # Gizlilik Politikası ve KVKK Aydınlatma Metni
 
-> **Taslak.** Yayından önce bir hukukçuya kontrol ettirilmeli. Köşeli parantez içindeki alanlar `[...]` doldurulmalı. Uygulama adı kesinleşince "Mülakat Koçu" ifadesi güncellenmeli.
+> **Taslak.** Yayından önce bir hukukçuya kontrol ettirilmeli. Köşeli parantez içindeki alanlar `[...]` doldurulmalı.
 
 Son güncelleme: 05.12.2026
 
-Bu metin, **Mülakat Koçu** mobil uygulamasını ("Uygulama") kullandığında hangi kişisel verilerinin işlendiğini, neden işlendiğini ve haklarını anlatır. 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") ve uygulanabildiği ölçüde Avrupa Birliği Genel Veri Koruma Tüzüğü ("GDPR") kapsamında hazırlanmıştır.
+Bu metin, **Prova** mobil uygulamasını ("Uygulama") kullandığında hangi kişisel verilerinin işlendiğini, neden işlendiğini ve haklarını anlatır. 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") ve uygulanabildiği ölçüde Avrupa Birliği Genel Veri Koruma Tüzüğü ("GDPR") kapsamında hazırlanmıştır.
 
 ## 1. Veri sorumlusu
 

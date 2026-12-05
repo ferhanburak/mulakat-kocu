@@ -4,7 +4,7 @@
 
 Last updated: 2026-12-05
 
-By using the **Interview Coach** app ("the App") you agree to these terms. The App is provided by Ferhan Burak Özkan (Iniuria Apps) ("we").
+By using the **Prova** app ("the App") you agree to these terms. The App is provided by Ferhan Burak Özkan (Iniuria Apps) ("we").
 
 ## 1. The service
 

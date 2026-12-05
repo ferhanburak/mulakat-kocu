@@ -4,7 +4,7 @@
 
 Son güncelleme: 05.12.2026
 
-**Mülakat Koçu** uygulamasını ("Uygulama") kullanarak bu şartları kabul etmiş olursun. Uygulama Ferhan Burak Özkan (Iniuria Apps) ("biz") tarafından sunulur.
+**Prova** uygulamasını ("Uygulama") kullanarak bu şartları kabul etmiş olursun. Uygulama Ferhan Burak Özkan (Iniuria Apps) ("biz") tarafından sunulur.
 
 ## 1. Hizmet
 
