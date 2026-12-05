@@ -114,15 +114,32 @@ export function FormError({ message }: { message: string | null }) {
   );
 }
 
-/** "Continue with Google": signs in or creates the account, then routes like the email forms. */
+/** Kept while the app is open, so the box stays ticked on the other sign-in screens. */
+let adultConfirmed = false;
+
+/**
+ * "Continue with Google": signs in or creates the account, then routes like the email forms.
+ * The user must first confirm they are 18 or older (the terms and the AI grading need it).
+ */
 export function GoogleButton() {
   const t = useT();
   const { signedIn } = useStore();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [adult, setAdult] = useState(adultConfirmed);
+
+  const toggleAdult = () => {
+    adultConfirmed = !adult;
+    setAdult(adultConfirmed);
+    if (adultConfirmed) setError(null);
+  };
 
   const go = async () => {
     if (busy) return;
+    if (!adult) {
+      setError(t('Devam etmek için 18 yaşından büyük olduğunu onayla.', 'Please confirm you are 18 or older to continue.'));
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -144,6 +161,21 @@ export function GoogleButton() {
 
   return (
     <View>
+      <Pressable
+        onPress={toggleAdult}
+        hitSlop={6}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: adult }}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 }}
+      >
+        <Ionicons name={adult ? 'checkbox' : 'square-outline'} size={22} color={adult ? colors.primary : colors.muted} />
+        <T w="semibold" size={13} color={colors.muted} style={{ flex: 1, lineHeight: 18 }}>
+          {t(
+            '18 yaşından büyüğüm; Kullanım Şartları ve Gizlilik Politikası’nı kabul ediyorum.',
+            'I am 18 or older and I accept the Terms of Use and Privacy Policy.',
+          )}
+        </T>
+      </Pressable>
       <Button
         title={busy ? t('BEKLENİYOR…', 'WAITING…') : t('GOOGLE İLE DEVAM ET', 'CONTINUE WITH GOOGLE')}
         icon="logo-google"
