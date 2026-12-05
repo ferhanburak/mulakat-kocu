@@ -2,9 +2,9 @@
 
 > **Draft.** Have it reviewed by a lawyer before release. Fill in the fields in square brackets `[...]`.
 
-Last updated: [YYYY-MM-DD]
+Last updated: 2026-12-05
 
-By using the **Interview Coach** app ("the App") you agree to these terms. The App is provided by [Full name / Iniuria Apps] ("we").
+By using the **Interview Coach** app ("the App") you agree to these terms. The App is provided by Ferhan Burak Özkan (Iniuria Apps) ("we").
 
 ## 1. The service
 
@@ -51,8 +51,8 @@ We may update these terms. We'll announce significant changes in the App. Contin
 
 ## 9. Governing law
 
-These terms are governed by the laws of the Republic of Turkey. The courts and enforcement offices of [city] have jurisdiction. Your statutory rights as a consumer are not affected.
+These terms are governed by the laws of the Republic of Turkey. The courts and enforcement offices of Ankara have jurisdiction. Your statutory rights as a consumer are not affected.
 
 ## 10. Contact
 
-[contact email]
+ferhanburak@gmail.com

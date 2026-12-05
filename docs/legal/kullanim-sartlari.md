@@ -2,9 +2,9 @@
 
 > **Taslak.** Yayından önce bir hukukçuya kontrol ettirilmeli. Köşeli parantez içindeki alanlar `[...]` doldurulmalı.
 
-Son güncelleme: [GG.AA.YYYY]
+Son güncelleme: 05.12.2026
 
-**Mülakat Koçu** uygulamasını ("Uygulama") kullanarak bu şartları kabul etmiş olursun. Uygulama [Ad Soyad / Iniuria Apps] ("biz") tarafından sunulur.
+**Mülakat Koçu** uygulamasını ("Uygulama") kullanarak bu şartları kabul etmiş olursun. Uygulama Ferhan Burak Özkan (Iniuria Apps) ("biz") tarafından sunulur.
 
 ## 1. Hizmet
 
@@ -51,8 +51,8 @@ Bu şartları güncelleyebiliriz. Önemli değişiklikleri uygulama içinde duyu
 
 ## 9. Uygulanacak hukuk
 
-Bu şartlar Türkiye Cumhuriyeti hukukuna tabidir. Uyuşmazlıklarda [şehir] mahkemeleri ve icra daireleri yetkilidir. Tüketici olarak sahip olduğun yasal haklar saklıdır.
+Bu şartlar Türkiye Cumhuriyeti hukukuna tabidir. Uyuşmazlıklarda Ankara mahkemeleri ve icra daireleri yetkilidir. Tüketici olarak sahip olduğun yasal haklar saklıdır.
 
 ## 10. İletişim
 
-[iletişim e-postası]
+ferhanburak@gmail.com

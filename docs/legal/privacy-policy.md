@@ -2,15 +2,15 @@
 
 > **Draft.** Have it reviewed by a lawyer before release. Fill in the fields in square brackets `[...]`. Replace "Interview Coach" once the app name is final.
 
-Last updated: [YYYY-MM-DD]
+Last updated: 2026-12-05
 
 This policy explains which personal data the **Interview Coach** mobile app ("the App") processes, why, and what your rights are. It is written to meet Turkey's Personal Data Protection Law No. 6698 (KVKK) and, where it applies, the EU General Data Protection Regulation (GDPR).
 
 ## 1. Who is responsible
 
-[Full name / Iniuria Apps]
-Address: [address]
-Email: [contact email]
+Ferhan Burak Özkan (Iniuria Apps)
+Address: Yenimahalle, Ankara, Turkey
+Email: ferhanburak@gmail.com
 
 ## 2. What we process
 
@@ -52,7 +52,7 @@ As long as your account exists. When you delete your account, your name, email a
 
 ## 6. Deleting your account and data
 
-You can permanently delete your account and all its data on our server in the App under **Profile → Account → Delete my account**. If you can't access the App, email [contact email] from the address registered on your account.
+You can permanently delete your account and all its data on our server in the App under **Profile → Account → Delete my account**. If you can't access the App, email ferhanburak@gmail.com from the address registered on your account.
 
 ## 7. Your rights
 
@@ -66,7 +66,7 @@ Under KVKK art. 11 and the GDPR you can:
 - object to an outcome against you that results solely from automated analysis
 - claim compensation for damage caused by unlawful processing
 
-Send requests to [contact email]. We reply within 30 days at the latest.
+Send requests to ferhanburak@gmail.com. We reply within 30 days at the latest.
 
 ## 8. Security
 
@@ -82,4 +82,4 @@ We may update this policy. We'll announce significant changes in the App. The cu
 
 ## 11. Contact
 
-[contact email]
+ferhanburak@gmail.com

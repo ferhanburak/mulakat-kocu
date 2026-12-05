@@ -2,15 +2,15 @@
 
 > **Taslak.** Yayından önce bir hukukçuya kontrol ettirilmeli. Köşeli parantez içindeki alanlar `[...]` doldurulmalı. Uygulama adı kesinleşince "Mülakat Koçu" ifadesi güncellenmeli.
 
-Son güncelleme: [GG.AA.YYYY]
+Son güncelleme: 05.12.2026
 
 Bu metin, **Mülakat Koçu** mobil uygulamasını ("Uygulama") kullandığında hangi kişisel verilerinin işlendiğini, neden işlendiğini ve haklarını anlatır. 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") ve uygulanabildiği ölçüde Avrupa Birliği Genel Veri Koruma Tüzüğü ("GDPR") kapsamında hazırlanmıştır.
 
 ## 1. Veri sorumlusu
 
-[Ad Soyad / Iniuria Apps]
-Adres: [adres]
-E-posta: [iletişim e-postası]
+Ferhan Burak Özkan (Iniuria Apps)
+Adres: Yenimahalle, Ankara
+E-posta: ferhanburak@gmail.com
 
 ## 2. Hangi verileri işliyoruz?
 
@@ -52,7 +52,7 @@ Hesabın açık olduğu sürece saklarız. Hesabını sildiğinde ad, e-posta ve
 
 ## 6. Hesabını ve verilerini silme
 
-Uygulamada **Profil → Hesap → Hesabımı sil** yolunu izleyerek hesabını ve sunucudaki tüm verilerini kalıcı olarak silebilirsin. Uygulamaya erişemiyorsan [iletişim e-postası] adresine, hesabında kayıtlı e-postadan yazabilirsin.
+Uygulamada **Profil → Hesap → Hesabımı sil** yolunu izleyerek hesabını ve sunucudaki tüm verilerini kalıcı olarak silebilirsin. Uygulamaya erişemiyorsan ferhanburak@gmail.com adresine, hesabında kayıtlı e-postadan yazabilirsin.
 
 ## 7. Hakların
 
@@ -66,7 +66,7 @@ KVKK m.11 ve GDPR kapsamında şu haklara sahipsin:
 - Otomatik sistemlerle analiz sonucu aleyhine bir sonuç çıkmasına itiraz etmek
 - Kanuna aykırı işleme nedeniyle zarara uğrarsan zararın giderilmesini istemek
 
-Başvurularını [iletişim e-postası] adresine iletebilirsin. En geç 30 gün içinde yanıtlarız.
+Başvurularını ferhanburak@gmail.com adresine iletebilirsin. En geç 30 gün içinde yanıtlarız.
 
 ## 8. Güvenlik
 
@@ -82,4 +82,4 @@ Bu metni güncelleyebiliriz. Önemli değişiklikleri uygulama içinde duyururuz
 
 ## 11. İletişim
 
-[iletişim e-postası]
+ferhanburak@gmail.com
