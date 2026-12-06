@@ -28,7 +28,8 @@
       "expo-font",
       "expo-splash-screen",
       "expo-audio",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-asset"
     ],
     "scheme": "mulakatkocu"
   }
