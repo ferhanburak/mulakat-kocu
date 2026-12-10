@@ -1,0 +1,41 @@
+# Publishes the legal texts (docs/legal) as web pages on GitHub Pages, for the store listings:
+#   https://ferhanburak.github.io/mulakat-kocu/gizlilik-politikasi.html  (and privacy-policy.html, …)
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: legal-pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/legal/**'
+      - 'scripts/legal-site.mjs'
+      - '.github/workflows/legal-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: legal-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/legal-site.mjs site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

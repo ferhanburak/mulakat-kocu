@@ -45,3 +45,6 @@ yarn-error.*
 
 # test-hub results (npm run test:hub)
 test-results/
+
+# Legal web pages, built by npm run legal:site (published by .github/workflows/legal-pages.yml)
+/site/
