@@ -27,10 +27,23 @@
       "expo-router",
       "expo-font",
       "expo-splash-screen",
-      "expo-audio",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
       "expo-web-browser",
       "expo-asset"
     ],
-    "scheme": "mulakatkocu"
+    "scheme": "mulakatkocu",
+    "extra": {
+      "eas": {
+        "projectId": "7a956982-3a80-4f37-a6ce-ea73b1fad907"
+      }
+    },
+    "owner": "ferhanburak"
   }
 }
