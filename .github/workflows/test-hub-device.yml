@@ -5,6 +5,9 @@ on:
     # Mondays 06:23 UTC (09:23 Istanbul).
     - cron: '23 6 * * 1'
   workflow_dispatch:
+  # TRIAL ONLY, remove before merge.
+  push:
+    branches: [test/maestro-ci]
 
 permissions:
   contents: read
