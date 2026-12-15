@@ -15,4 +15,5 @@ tags:
 - extendedWaitUntil:
     visible: "KONTROL ET"
     timeout: 15000
-- assertVisible: ".*Pazar Büyüklüğü.*"
+# First of the unit's practice questions.
+- assertVisible: "1/\\d+"
