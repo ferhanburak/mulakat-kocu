@@ -1,0 +1,10 @@
+appId: com.iniuria.prova
+name: MLK-MOB-018 guest sets up a profile and reaches home
+tags:
+  - read-only
+---
+- runFlow: subflows/guest-setup.yaml
+- extendedWaitUntil:
+    visible: "Pzt"
+    timeout: 15000
+- assertVisible: "Danışmanlık"

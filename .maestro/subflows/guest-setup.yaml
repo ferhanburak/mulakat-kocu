@@ -1,0 +1,26 @@
+appId: com.iniuria.prova
+---
+# Fresh install, continue as a guest and finish the profile setup.
+# Guest data stays on the phone; no account is created.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Misafir olarak dene|Try as a guest"
+    timeout: 60000
+# The app follows the phone language; switch to Turkish on an English phone.
+- runFlow:
+    when:
+      visible: "Try as a guest"
+    commands:
+      - tapOn: "TR"
+- tapOn: "Misafir olarak dene"
+- scrollUntilVisible:
+    element: "Danışmanlık"
+- tapOn: "Danışmanlık"
+- tapOn: "DEVAM"
+- tapOn: "Vaka Mülakatı"
+- tapOn: "DEVAM"
+- tapOn: "Junior"
+- tapOn: "DEVAM"
+- tapOn: "Rahat"
+- tapOn: "BAŞLAYALIM"
