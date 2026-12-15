@@ -5,14 +5,20 @@ appId: com.iniuria.prova
 - launchApp:
     clearState: true
 - extendedWaitUntil:
-    visible: "Misafir olarak dene|Try as a guest"
+    visible: "Prova"
     timeout: 60000
 # The app follows the phone language; switch to Turkish on an English phone.
 - runFlow:
     when:
-      visible: "Try as a guest"
+      visible: "Interview Coach"
     commands:
       - tapOn: "TR"
+- extendedWaitUntil:
+    visible: "Mülakat Koçu"
+    timeout: 10000
+# The guest link sits below the sign-in buttons.
+- scrollUntilVisible:
+    element: "Misafir olarak dene"
 - tapOn: "Misafir olarak dene"
 - scrollUntilVisible:
     element: "Danışmanlık"
