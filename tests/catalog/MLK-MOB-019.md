@@ -6,7 +6,8 @@ line: mobile
 type: automated
 priority: medium
 env: e2e-emulator
-status: skipped
+status: passed
+last_run: 2026-12-15
 ---
 
 ## Amaç
