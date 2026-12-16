@@ -1,0 +1,19 @@
+appId: com.iniuria.prova
+name: MLK-MOB-019 guest opens a track and a quick practice
+tags:
+  - read-only
+---
+- runFlow: subflows/guest-setup.yaml
+- extendedWaitUntil:
+    visible: "Pzt"
+    timeout: 15000
+- openLink: mulakatkocu://track/vaka-mulakati
+- extendedWaitUntil:
+    visible: "Pazar Büyüklüğü"
+    timeout: 15000
+- openLink: mulakatkocu://quiz/vaka-mulakati-1
+- extendedWaitUntil:
+    visible: "KONTROL ET"
+    timeout: 15000
+# First of the unit's practice questions.
+- assertVisible: "1/\\d+"
