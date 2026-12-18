@@ -84,6 +84,9 @@ export function withAiResult(r: Report, res: AiResult): Report {
   return { ...r, answers, categories, overall: clamp(answers.reduce((s, a) => s + a.score, 0) / n), aiStatus: 'done' };
 }
 
+/** Longest AI follow-up the interviewer says (matches MAX_FOLLOW_UP in supabase/functions/_shared/grading.ts). */
+const MAX_PROBE = 220;
+
 /** How long the interviewer waits for the AI before falling back to the rules. */
 export const TURN_TIMEOUT_MS = 6000;
 
@@ -114,6 +117,7 @@ export async function readTurnWithAi(q: Question, answer: string): Promise<TurnS
         concrete: t.concrete === true,
         words: answer.trim().split(/\s+/).filter(Boolean).length,
         fromAi: true,
+        probe: typeof t.followUp === 'string' && t.followUp.trim() ? t.followUp.trim().slice(0, MAX_PROBE) : undefined,
       };
     })
     .catch(() => null);

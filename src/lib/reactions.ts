@@ -24,6 +24,8 @@ export type TurnSignals = {
   words: number;
   /** Read by the AI (otherwise by the rules, which miss points said in other words). */
   fromAi?: boolean;
+  /** The AI's follow-up question, built on this answer. Used instead of the character's set wording. */
+  probe?: string;
 };
 
 /** The rules' reading of an answer. */
@@ -114,6 +116,9 @@ export function probeKind(id: InterviewerId, q: Question, answer: string, lang: 
 export function followUpFor(i: Interviewer, q: Question, answer: string, lang: Lang, read?: TurnSignals): string | null {
   const s = read ?? ruleSignals(q, answer, lang);
   const kind = probeKind(i.id, q, answer, lang, s);
+  // The character's rules decide whether to follow up; the AI's question, when there is one,
+  // says it about what this candidate actually said.
+  if (kind && s.probe) return s.probe;
   if (kind === 'topic') return s.missing.length ? fill(i.probeTopic[lang], s.missing[0]) : i.probe[lang];
   if (kind === 'own') return i.probe[lang];
   if (kind === 'expand') return i.probeExpand[lang];

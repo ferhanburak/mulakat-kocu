@@ -155,6 +155,14 @@ describe('readTurnWithAi', () => {
     expect(mockInvoke.mock.calls[0][1].body.turn.keyPoints).toEqual(points);
   });
 
+  it('passes on the AI follow-up question', async () => {
+    const followUp = 'Önbellekten bahsettin; hangi veriyi önbelleğe aldın?';
+    mockInvoke.mockResolvedValue({ data: { turn: { covered: [], wrongClaim: false, reason: '', givesResult: false, givesReasoning: false, concrete: false, followUp } }, error: null });
+    expect(await readTurnWithAi(q(), 'cevap')).toMatchObject({ probe: followUp });
+    mockInvoke.mockResolvedValue({ data: { turn: { covered: [], wrongClaim: false, reason: '', givesResult: false, givesReasoning: false, concrete: false, followUp: '' } }, error: null });
+    expect((await readTurnWithAi(q(), 'cevap')) as { probe?: string }).not.toHaveProperty('probe', expect.anything());
+  });
+
   it('gives up after the timeout, so the rules answer instead', async () => {
     jest.useFakeTimers();
     mockInvoke.mockReturnValue(new Promise(() => {}));

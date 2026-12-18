@@ -138,6 +138,16 @@ describe('reactions read by the AI or the widened rules', () => {
     expect(probeKind('ik', q, answer, 'tr', { ...ruleSignals(q, answer, 'tr'), fromAi: true })).toBe('topic');
   });
 
+  it("says the AI's own follow-up when the character follows up, and stays quiet when it doesn't", () => {
+    const q = behavioural();
+    const probe = 'Kapsam konusunda anlaşamadığınızı söyledin; sonunda nasıl bir karar çıktı?';
+    const answer = 'Bir projede ekip arkadaşımla kapsam konusunda anlaşamadık, birebir konuştum.';
+    const read = { ...ruleSignals(q, answer, 'tr'), fromAi: true, probe };
+    expect(followUpFor(elif, q, answer, 'tr', read)).toBe(probe);
+    const rest = findUnit('backend-1')!.unit.questions[0];
+    expect(followUpFor(findInterviewer('yonetici'), rest, COMPLETE, 'tr', { ...ruleSignals(rest, COMPLETE, 'tr'), probe })).toBeNull();
+  });
+
   it('asks the own question when the AI found no key point to name', () => {
     const q = behavioural();
     const read = { content: 0, covered: [], missing: [], wrongClaim: false, result: false, reasoned: false, concrete: false, words: 5 };

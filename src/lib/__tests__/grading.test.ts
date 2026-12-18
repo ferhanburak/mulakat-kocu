@@ -7,6 +7,7 @@ import {
   readTurn,
   validate,
   validateTurn,
+  cleanFollowUp,
   type GradeItem,
 } from '../../../supabase/functions/_shared/grading';
 
@@ -112,7 +113,7 @@ describe('readTurn', () => {
   it('returns the signals, asking only once', async () => {
     const fetchMock = jest.fn(() => reply(200, cf(turn)));
     const res = await readTurn(item, env, fetchMock as unknown as typeof fetch);
-    expect(res.turn).toEqual({ covered: [1], wrongClaim: false, reason: '', givesResult: true, givesReasoning: false, concrete: true });
+    expect(res.turn).toEqual({ covered: [1], wrongClaim: false, reason: '', givesResult: true, givesReasoning: false, concrete: true, followUp: '' });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
     expect(body.messages[0].content).toContain('gives_result');
@@ -127,4 +128,29 @@ describe('readTurn', () => {
   it('rejects a missing signal', () => {
     expect(() => validateTurn({ ...turn, concrete: 'yes' }, item)).toThrow('bad concrete');
   });
+
+  it('passes on the follow-up question, built on the answer', async () => {
+    const followUp = 'Müşteriyle konuştuğunu söyledin; bunun sonucunda ne değişti?';
+    const fetchMock = jest.fn(() => reply(200, cf({ ...turn, follow_up: followUp })));
+    const res = await readTurn(item, env, fetchMock as unknown as typeof fetch);
+    expect(res.turn.followUp).toBe(followUp);
+    const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body.messages[0].content).toContain('follow_up');
+  });
+
+  it('keeps the signals when the follow-up is missing or unusable, so the app uses its own wording', () => {
+    expect(validateTurn(turn, item).followUp).toBe('');
+    expect(validateTurn({ ...turn, follow_up: 42 }, item).followUp).toBe('');
+  });
+});
+
+describe('cleanFollowUp', () => {
+  it('keeps one tidy question', () => {
+    expect(cleanFollowUp('  "Peki   bunu neden seçtin?"  ')).toBe('Peki bunu neden seçtin?');
+  });
+
+  it.each([['not a question', 'Güzel bir cevap.'], ['too short', 'Neden?'], ['too long', `${'çok '.repeat(80)}uzun?`], ['empty', '']])(
+    'drops %s',
+    (_, v) => expect(cleanFollowUp(v)).toBe(''),
+  );
 });
